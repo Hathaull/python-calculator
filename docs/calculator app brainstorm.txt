@@ -1,0 +1,49 @@
+CALCULATOR APP BRAINSTORM (RN im not thiking about how im going to do something, im thinking about what, because its easier to orient focus and goals on things you can actually envision)
+
+I notice alot of the time that I use google or my calculator for different utility tasks and calculations. For example, I have to use specific online tools to figure out the exact day / time difference between two dates, or to figure out what grade i need on an exam based on the content already graded. I also noticed the calculator app on my phone does not have an aggregate (mean or median) feature which are frequently used. Normal people aren't trying to use Excel when they want to quickly find a mean of a list of data points (like exam scores)
+
+I noticed that the calculator app on my phone ahs more features than I initially thought. I wanted to get inspiration from it and use the good parts of it, and add in extra features eventually on top. My goal is to make this app good enough that I can use it atleast, instead of the one native to my phone! The reason I like a calculator app as a generic project to build my tech skills is because you can start small and add features as you go. And also the fact that it uses mathematics makes the testing phase more intuitive (rather than dealing with complex objects you can observe numbers and know what should be right in order to fix the mistakes. 
+
+The features that I have thought about in the last 20 minutes of brainstorming are as follows : 
+
+- Basic arithmetic (basic math operations - this is the first step).
+- Bedmas (order of operations, i already know i need a queue and stack operations to accomplish this) 
+- Memory (remembering results of calculations that are accessible in a bar (we can set the limit to 100 (this tab can be refreshed by the user too) 
+- Aggregation tools (maybe we can use the memory as a select menu when holding down or selecting to calculate mean or median - this is just an idea - idk what the best way to do this is but ik it will be useful) 
+- Extendable commands (like square root, logarithms, sin etc) - (rn i dont really see how to parse in letters as commands but this is later on) 
+- Utility applications (like currency converters, time difference calculator, aggregation tools, temperature converters (i realized the calculator app has extendible functionality which is great for testing the pipeline) - accessible in a top navigation bar)
+- Mobile / Desktop port (these features aren't in order but this one should be thought about early on so there isn't alot of tracking back) 
+- Adjust the window size (so the calculator is small portion f the screen, like in mobile and desktop versions) 
+
+
+Pipeline i want to have (i also prefer to use technologies i haven't before where i can while using my strengths for the main parts (python, react etc): 
+
+- Good looking frontend with mobile version (the main face of the calculator should be minimalistic and clean) 
+- Testing framework 
+- CI CD 
+- Cloud deployment 
+- GitHub 
+- Python backend 
+- (the rest you can recommend) thanks 
+
+
+v0.1 — First working calculator
+Objective: Independently build a functioning desktop calculator while learning the basic workflow of starting and maintaining a software project.
+Proposed functional requirements
+v0.1 scope checklist
+6/9 selected
+
+[x] Addition, subtraction, multiplication and division
+[x] Integer and decimal inputs
+[x] Display current input and calculated result
+[x] Clear/reset functionality
+[x] Handle division by zero gracefully
+[x] Button-based input
+[ ] Basic keyboard input
+[ ] Resizable window with a usable minimum size
+[ ] Dark/light appearance options
+
+Initial recommendations are checked. We can revise the scope during requirements planning.Review selected requirements 
+We should also agree on specific behavior: for example, what happens when someone presses 5, +, 3, =, and then +? What happens when they press two operators consecutively?
+These details are exactly why requirements planning is useful.
+Definition of done for v0.1: The calculator runs locally, performs the agreed arithmetic operations correctly, handles expected invalid input, has a usable GUI, and its code is committed to GitHub with a basic README.
