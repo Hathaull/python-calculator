@@ -8,10 +8,10 @@ def main() -> None:
     #evaluator quick test
     x = 3
     y = 2
-    print(ev.add(x,y))
-    print(ev.subtract(x,y))
-    print(ev.multiply(x,y))
-    print(ev.divide(x,y))
+    print(ev.add(x, y))
+    print(ev.subtract(x, y))
+    print(ev.multiply(x, y))
+    print(ev.divide(x, y))
 
     #run gui
     app = CalculatorGUI()
