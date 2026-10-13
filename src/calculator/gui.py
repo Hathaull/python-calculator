@@ -12,18 +12,18 @@ class CalculatorGUI(ctk.CTk):
 
     def setup_window(self):
         self.title("Calculator")
-        self.geometry("500x350")
+        self.geometry("600x400")
         self.grid_columnconfigure((0,1,2,3), weight=1)
 
     def setupEntry(self):
         default_value = ctk.StringVar(value="0")
-        self.input = ctk.CTkEntry(self, placeholder_text="Enter Operation", textvariable=default_value, justify="right")
+        self.input = ctk.CTkEntry(self, width=300, height=65, placeholder_text="Enter Operation", textvariable=default_value, justify="right", border_width=1, border_color="#374151",corner_radius=10, fg_color="#10241C", font=("Arial", 30), text_color="white")
         self.input.grid(row=0, column=0, columnspan=4, sticky="ew", pady=20, padx=10)
 
     # update the entry field
     def add_entry(self, entry):
         st = self.input.get()
-        if st[0] == "0" and entry.isdigit():
+        if st == "0" and entry.isdigit():
             self.clear()
         self.input.insert("end",entry)
 

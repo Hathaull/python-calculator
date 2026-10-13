@@ -2,8 +2,6 @@
 from . import evaluator as ev
 
 def parse(ex: str) -> float:
-    #the first version of the parser will execute only 2 operand and one operation calculations 
-    #the above is the core of every calculation so understanding it first is necessary 
     operations = {
         "+": ev.add,
         "x": ev.multiply, 
