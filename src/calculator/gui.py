@@ -22,6 +22,9 @@ class CalculatorGUI(ctk.CTk):
 
     # update the entry field
     def add_entry(self, entry):
+        st = self.input.get()
+        if st[0] == "0" and entry.isdigit():
+            self.clear()
         self.input.insert("end",entry)
 
     # remove an entry 

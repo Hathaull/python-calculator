@@ -8,7 +8,7 @@ def parse(ex: str) -> float:
         "+": ev.add,
         "x": ev.multiply, 
         "-": ev.subtract,
-        "÷":ev.divide 
+        "÷": ev.divide 
     }
 
     for i in range(len(ex)): 
