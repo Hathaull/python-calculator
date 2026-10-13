@@ -1,4 +1,6 @@
 import customtkinter as ctk
+from .parser import parse
+
 
 class CalculatorGUI(ctk.CTk):
     """Graphical user interface for Python Calculator"""
@@ -35,8 +37,17 @@ class CalculatorGUI(ctk.CTk):
 
     # calculate expression (call parser)
     def calc(self):
-        print("hello")
-        
+        try:
+            res = parse(self.input.get())
+        except ZeroDivisionError:
+            print("Cannot divide by zero")
+            return
+        if res.is_integer():
+            res = int(res)
+        self.clear()
+        self.input.insert(0, str(res))
+
+
     def setup_buttons(self):
         operations = ["+","x","-","÷"]
 
