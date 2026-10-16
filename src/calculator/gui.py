@@ -1,5 +1,5 @@
 import customtkinter as ctk
-from .parser import parse
+from .parser import parse, isValid
 
 
 class CalculatorGUI(ctk.CTk):
@@ -68,9 +68,16 @@ class CalculatorGUI(ctk.CTk):
     # calculate expression (call parser)
     def calc(self):
         try:
-            res = parse(self.input.get())
+            expression = self.input.get()
+            if isValid(expression):
+                res = parse(expression)
+            else:
+                raise ValueError("Invalid expression")
         except ZeroDivisionError:
             print("Cannot divide by zero")
+            return
+        except ValueError as e:
+            print(e)
             return
         if res.is_integer():
             res = int(res)
