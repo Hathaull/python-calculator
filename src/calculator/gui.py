@@ -51,7 +51,10 @@ class CalculatorGUI(ctk.CTk):
     def del_entry(self):
         lastindex = len(self.input.get()) - 1
         if lastindex > 0:
-            self.input.delete(lastindex, "end")
+            if self.input.get()[lastindex] == " ":
+                self.input.delete(lastindex-2, "end")
+            else:
+                self.input.delete(lastindex, "end")
         else:
             self.clear()
 
