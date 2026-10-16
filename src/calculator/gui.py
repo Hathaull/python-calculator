@@ -28,13 +28,32 @@ class CalculatorGUI(ctk.CTk):
             self.input.delete(0, "end")
             self.input.insert(0, entry)
         else:
-            self.input.insert("end",entry)
+            if entry in ["+","x","-","÷"]:
+                self.add_operation(entry)
+            else:
+                self.input.insert("end", entry)
 
+    def add_operation(self, entry):
+        lastindex = len(self.input.get()) - 1
+        op = " "+entry+" "
+
+        if self.input.get()[lastindex] == " ": 
+            lastop = self.input.get()[lastindex-1]
+            if (lastop == "÷" or lastop == "x") and entry == "-":
+                self.input.insert("end",entry)
+            else:
+                self.input.delete(lastindex-2, "end")
+                self.input.insert("end",op)
+        else:
+            self.input.insert("end",op)
+        
     # remove an entry 
     def del_entry(self):
         lastindex = len(self.input.get()) - 1
-        if lastindex >= 0:
+        if lastindex > 0:
             self.input.delete(lastindex, "end")
+        else:
+            self.clear()
 
     # clear the entry field 
     def clear(self):
