@@ -25,8 +25,10 @@ class CalculatorGUI(ctk.CTk):
     def add_entry(self, entry):
         st = self.input.get()
         if st == "0" and entry.isdigit():
-            self.clear()
-        self.input.insert("end",entry)
+            self.input.delete(0, "end")
+            self.input.insert(0, entry)
+        else:
+            self.input.insert("end",entry)
 
     # remove an entry 
     def del_entry(self):
@@ -38,6 +40,8 @@ class CalculatorGUI(ctk.CTk):
     def clear(self):
         if len(self.input.get()) > 0:
             self.input.delete(0, "end")
+        self.input.insert(0, "0")
+
 
     # calculate expression (call parser)
     def calc(self):
@@ -48,7 +52,7 @@ class CalculatorGUI(ctk.CTk):
             return
         if res.is_integer():
             res = int(res)
-        self.clear()
+        self.input.delete(0, "end")
         self.input.insert(0, str(res))
 
 
