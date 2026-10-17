@@ -38,11 +38,11 @@
 
 ### FR-04: Clear and Backspace
 - The calculator shall allow users to clear the current calculation.
-- The calculator shall allow users to delete the last entered character.
+- The calculator shall allow users to delete the last entered digit or operator.
 
 **Acceptance Criteria:**
 - Entering `123` and pressing Backspace displays `12`.
-- Pressing Backspace repeatedly removes one digit at a time.
+- Pressing Backspace repeatedly removes one digit at a time. 
 - Pressing Backspace when the input is empty does not crash the application.
 - Pressing Clear resets the calculator to its initial state.
 - After pressing Clear, the user can begin a new calculation.

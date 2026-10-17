@@ -33,8 +33,17 @@ class CalculatorGUI(ctk.CTk):
         else:
             if entry in ["+","x","-","÷"]:
                 self.add_operation(entry)
-            else:
-                self.input.insert("end", entry)
+            else: 
+                self.add_digit(entry)
+
+    def add_digit(self, entry):
+        input = self.input.get()
+        lastindex = len(input) - 1
+        if entry.isdigit() and len(input) >= 2 and input[lastindex] == "0" and input[lastindex - 1] == " ":
+            self.update_input(entry, lastindex)
+        else:
+            self.input.insert("end", entry)
+
 
     def add_operation(self, entry):
         lastindex = len(self.input.get()) - 1
