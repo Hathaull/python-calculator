@@ -114,6 +114,6 @@ The calculator intentionally starts small and evolves into a more sophisticated 
 
 ## Project Status
 
-**Current stage: v0.1 — Project setup and planning.**
+**Current stage: v0.2 — Automated testing.**
 
 The initial repository structure and development environment are being established. Application functionality has not yet been implemented.
