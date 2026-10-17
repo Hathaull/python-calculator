@@ -37,8 +37,7 @@ class CalculatorGUI(ctk.CTk):
                 self.add_digit(entry)
 
     def add_digit(self, entry):
-        input = self.input.get()
-        lastindex = len(input) - 1
+        input, lastindex = self.get_input_info()
         if entry.isdigit() and len(input) >= 2 and input[lastindex] == "0" and input[lastindex - 1] == " ":
             self.update_input(entry, lastindex)
         else:
@@ -46,11 +45,10 @@ class CalculatorGUI(ctk.CTk):
 
 
     def add_operation(self, entry):
-        lastindex = len(self.input.get()) - 1
+        input, lastindex = self.get_input_info()
         op = " "+entry+" "
-
-        if self.input.get()[lastindex] == " ": 
-            lastop = self.input.get()[lastindex-1]
+        if input[lastindex] == " ": 
+            lastop = input[lastindex-1]
             if (lastop == "÷" or lastop == "x") and entry == "-":
                 self.input.insert("end",entry)
             else:
@@ -61,9 +59,9 @@ class CalculatorGUI(ctk.CTk):
     # remove an entry 
     def del_entry(self):
         self.hide_error()
-        lastindex = len(self.input.get()) - 1
+        input, lastindex = self.get_input_info()
         if lastindex > 0:
-            if self.input.get()[lastindex] == " ":
+            if input[lastindex] == " ":
                 self.input.delete(lastindex-2, "end")
             else:
                 self.input.delete(lastindex, "end")
@@ -107,6 +105,9 @@ class CalculatorGUI(ctk.CTk):
         self.input.delete(del_index, "end")
         self.input.insert(del_index, new_entry)
 
+    def get_input_info(self):
+        expression = self.input.get()
+        return expression, len(expression) - 1
 
     def setup_buttons(self):
         operations = ["+","x","-","÷"]
