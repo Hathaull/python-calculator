@@ -19,14 +19,17 @@ class CalculatorGUI(ctk.CTk):
     def setupEntry(self):
         default_value = ctk.StringVar(value="0")
         self.input = ctk.CTkEntry(self, width=300, height=65, textvariable=default_value, justify="right", border_width=1, border_color="#374151",corner_radius=10, fg_color="#10241C", font=("Arial", 30), text_color="white")
-        self.input.grid(row=0, column=0, columnspan=4, sticky="ew", pady=20, padx=10)
+        self.input.grid(row=0, column=0, columnspan=4, sticky="ew", pady=15, padx=10)
+        self.error_label = ctk.CTkLabel(self, text="", font=("Arial", 14), text_color="#FBBF24", fg_color="transparent")
+        self.error_label.grid(row=1, column=0, columnspan=4)
+        self.error_label.grid_remove()
 
     # update the entry field
     def add_entry(self, entry):
+        self.hide_error()
         st = self.input.get()
         if st == "0" and entry.isdigit():
-            self.input.delete(0, "end")
-            self.input.insert(0, entry)
+            self.update_input(entry)
         else:
             if entry in ["+","x","-","÷"]:
                 self.add_operation(entry)
@@ -42,13 +45,13 @@ class CalculatorGUI(ctk.CTk):
             if (lastop == "÷" or lastop == "x") and entry == "-":
                 self.input.insert("end",entry)
             else:
-                self.input.delete(lastindex-2, "end")
-                self.input.insert("end",op)
+                self.update_input(op, lastindex-2)
         else:
             self.input.insert("end",op)
         
     # remove an entry 
     def del_entry(self):
+        self.hide_error()
         lastindex = len(self.input.get()) - 1
         if lastindex > 0:
             if self.input.get()[lastindex] == " ":
@@ -60,6 +63,7 @@ class CalculatorGUI(ctk.CTk):
 
     # clear the entry field 
     def clear(self):
+        self.hide_error()
         if len(self.input.get()) > 0:
             self.input.delete(0, "end")
         self.input.insert(0, "0")
@@ -72,17 +76,27 @@ class CalculatorGUI(ctk.CTk):
             if isValid(expression):
                 res = parse(expression)
             else:
-                raise ValueError("Invalid expression")
+                raise ValueError()
         except ZeroDivisionError:
-            print("Cannot divide by zero")
+            self.error_label.configure(text="Cannot divide by zero")
+            self.error_label.grid()
             return
-        except ValueError as e:
-            print(e)
+        except ValueError:
+            self.error_label.configure(text="Invalid expression")
+            self.error_label.grid()
             return
         if res.is_integer():
             res = int(res)
-        self.input.delete(0, "end")
-        self.input.insert(0, str(res))
+        self.update_input(str(res))
+
+    #Helper functions 
+    def hide_error(self):
+        if self.error_label.winfo_ismapped():
+            self.error_label.grid_remove()
+    
+    def update_input(self, new_entry, del_index = 0):
+        self.input.delete(del_index, "end")
+        self.input.insert(del_index, new_entry)
 
 
     def setup_buttons(self):
@@ -91,25 +105,28 @@ class CalculatorGUI(ctk.CTk):
         # numbers
         for i in range(1,10):
             self.button = ctk.CTkButton(self, text=str(i), command=lambda i=i: self.add_entry(str(i)), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12,border_width=1, fg_color="#1C3027", hover_color="#305440")
-            self.button.grid(row=4+(-i // 3), column=(i-1)%3, padx=10, pady=10)
+            self.button.grid(row=5+(-i // 3), column=(i-1)%3, padx=10, pady=10)
         
         # operations
         for i in range(4):
             self.button = ctk.CTkButton(self, text=operations[i], command=lambda i=i: self.add_entry(operations[i]), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12,border_width=1, fg_color="#24543B", hover_color="#3A7A56")
-            self.button.grid(row=i+1, column=3, padx=10, pady=10)
+            self.button.grid(row=i+2, column=3, padx=10, pady=10)
 
         self.button = ctk.CTkButton(self, text="0", command=lambda: self.add_entry("0"), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12,border_width=1, fg_color="#1C3027", hover_color="#305440")
-        self.button.grid(row=4, column=0, padx=10, pady=10)
+        self.button.grid(row=5, column=0, padx=10, pady=10)
 
         self.button = ctk.CTkButton(self, text=".", command=lambda: self.add_entry("."), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12,border_width=1, fg_color="#1C3027", hover_color="#305440")
-        self.button.grid(row=4, column=1, padx=10, pady=10)
+        self.button.grid(row=5, column=1, padx=10, pady=10)
 
         self.button = ctk.CTkButton(self, text="=", command=lambda: self.calc(), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12,border_width=1, fg_color="#15803D", hover_color="#16A34A")
-        self.button.grid(row=4, column=2, padx=10, pady=10)
+        self.button.grid(row=5, column=2, padx=10, pady=10)
 
         self.button = ctk.CTkButton(self, text="del", command=lambda: self.del_entry(), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12,border_width=1, fg_color="#37483D", hover_color="#4B6353")
-        self.button.grid(row=5, column=0, padx=10, pady=10, sticky="ew",columnspan=2)
+        self.button.grid(row=6, column=0, padx=10, pady=10, sticky="ew",columnspan=2)
         
         self.button = ctk.CTkButton(self, text="clr", command=lambda: self.clear(), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12,border_width=1, fg_color="#37483D", hover_color="#4B6353")
-        self.button.grid(row=5, column=2, padx=10, pady=10, sticky="ew",columnspan=2)
+        self.button.grid(row=6, column=2, padx=10, pady=10, sticky="ew",columnspan=2)
+
+
+
 
