@@ -44,7 +44,7 @@
 - Existing tests shall be retained to detect regressions after future code changes.
 
 **Acceptance Criteria:**
-- Running `python -m pytest` executes the automated test suite.
+- Running `python -m pytest -v -s 2> "$env:TEMP\calculator_test_warnings.log"` executes the automated test suite.
 - Pytest reports passed and failed tests.
 - All tests pass before v0.2 is considered complete.
 - Pytest is documented in `requirements.txt`.

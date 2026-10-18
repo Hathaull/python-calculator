@@ -98,8 +98,7 @@ class CalculatorGUI(ctk.CTk):
 
     #Helper functions 
     def hide_error(self):
-        if self.error_label.winfo_ismapped():
-            self.error_label.grid_remove()
+        self.error_label.grid_remove()
     
     def update_input(self, new_entry, del_index = 0):
         self.input.delete(del_index, "end")
