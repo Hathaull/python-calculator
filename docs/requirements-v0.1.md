@@ -1,5 +1,11 @@
 # Python Calculator — v0.1 Requirements
 
+## Functional Overview
+
+Version 0.1 introduces a desktop calculator supporting basic arithmetic, graphical input, error handling, and Clear/Backspace functionality.
+
+The requirements are verified through manual testing.
+
 ## Functional Requirements
 
 ### FR-01: Basic Arithmetic
@@ -12,7 +18,7 @@
 - Entering `3 + 2 =` displays `5`.
 - Entering `3 - 2 =` displays `1`.
 - Entering `3 × 2 =` displays `6`.
-- Entering `3 ÷ 2 =` displays `1.5`
+- Entering `3 ÷ 2 =` displays `1.5`.
 
 ### FR-02: Graphical User Interface (GUI)
 - The calculator shall provide a desktop graphical interface.
@@ -42,7 +48,13 @@
 
 **Acceptance Criteria:**
 - Entering `123` and pressing Backspace displays `12`.
-- Pressing Backspace repeatedly removes one digit at a time. 
+- Pressing Backspace repeatedly removes one digit at a time.
 - Pressing Backspace when the input is empty does not crash the application.
 - Pressing Clear resets the calculator to its initial state.
 - After pressing Clear, the user can begin a new calculation.
+
+---
+
+## Release Condition
+
+All functional requirements (FR-01 through FR-04) must pass manual verification before v0.1 is considered complete.
