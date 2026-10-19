@@ -17,7 +17,9 @@ tests/
 
 ### TR-01: Automated Arithmetic Testing
 
-Test addition, subtraction, multiplication, and division in `evaluator.py`, including representative positive, negative, zero, and decimal operands.
+- The project shall use pytest to test the arithmetic functions in `evaluator.py`.
+- Tests shall cover addition, subtraction, multiplication, and division.
+- Tests shall include representative positive, negative, and zero operands.
 
 **Acceptance Criteria:**
 - `3 + 2 = 5`
@@ -28,48 +30,46 @@ Test addition, subtraction, multiplication, and division in `evaluator.py`, incl
 
 ### TR-02: Parser and Validation Testing
 
-Test `parser.py` using supported single-operation expressions and valid/invalid inputs.
+- The project shall use pytest to test the functions in `parser.py`.
+- Tests shall verify the evaluation of supported single-operation expressions.
+- Tests shall verify valid and invalid expression handling.
 
 **Acceptance Criteria:**
 - `parse("3 + 2")` returns `5`.
 - `parse("3 ÷ 2")` returns `1.5`.
 - `isValid()` is tested against the current validation rules.
-- Malformed numeric input such as `"3.2.5 + 2"` raises `ValueError`.
+- All parser and validation tests pass.
 
 ### TR-03: Exception and Edge Case Testing
 
-Verify exception handling and representative edge cases without introducing new calculator features.
+- The project shall verify exception handling for invalid calculations.
+- Tests shall cover division by zero and malformed numeric input.
+- Tests shall include representative edge cases without introducing new calculator features.
 
 **Acceptance Criteria:**
 - Division by zero raises `ZeroDivisionError`.
-- Malformed numeric input raises `ValueError`.
-- Zero, negative, and decimal operands are covered by the test suite.
+- Malformed numeric input such as `"3.2.5 + 2"` raises `ValueError`.
+- Zero and negative operands are covered by the test suite.
+- All exception tests pass.
 
-### TR-04: Test Suite and Regression Testing
+### TR-04: Automated GUI Functionality Testing
 
-Maintain reusable automated tests to detect regressions after code changes.
-
-**Acceptance Criteria:**
-- `pytest` is included in `requirements.txt`.
-- Tests can be rerun from the project root.
-- GUI tests use a fixture that creates and destroys a fresh `CalculatorGUI` instance for each test.
-- The entire test suite passes before the v0.2 release.
-
-### TR-05: Automated GUI Functionality Testing
-
-Test input handling, calculations, Clear/Delete, and error behavior through `CalculatorGUI` methods. Visual styling and layout are verified manually.
+- The project shall use pytest to test functionality in `gui.py`.
+- Tests shall verify digit input, calculations, operator replacement, Clear, and Delete.
+- Tests shall verify error messages and preservation of invalid expressions.
+- GUI tests shall use a fixture to create and destroy a fresh `CalculatorGUI` instance for each test.
 
 **Acceptance Criteria:**
 
 **Input Handling**
-- Initial `0` is replaced by `5`.
+- Entering `5` replaces the initial `0`.
 - Entering `1`, `2`, `3` displays `123`.
 - Entering `3 ÷ 0`, then `5`, displays `3 ÷ 5`.
 - Replacing `+` with `x` in `3 + ` displays `3 x `.
 
 **Calculations**
-- `7 + 5` displays `12`.
-- `6 x -4` displays `-24`.
+- Entering `7 + 5` and calculating displays `12`.
+- Entering `6 x -4` and calculating displays `-24`.
 
 **Clear and Delete**
 - Clearing `5` resets the display to `0`.
@@ -78,11 +78,20 @@ Test input handling, calculations, Clear/Delete, and error behavior through `Cal
 - Deleting the only digit from `5` resets the display to `0`.
 
 **Error Handling**
-- `3 ÷ 0` displays `Cannot divide by zero` and preserves the expression.
-- `3 + + 2` displays `Invalid expression` and preserves the expression.
+- Calculating `3 ÷ 0` displays `Cannot divide by zero` and preserves the expression.
+- Calculating `3 + + 2` displays `Invalid expression` and preserves the expression.
 - Clearing after an error resets the display to `0` and hides the error label.
+- All GUI tests pass.
 
----
+### TR-05: Test Suite and Regression Testing
+
+- The project shall maintain reusable automated tests to detect regressions after code changes.
+- The complete test suite shall be executable from the project root.
+
+**Acceptance Criteria:**
+- Pytest reports individual test results.
+- Existing tests can be rerun after code changes.
+- All automated tests pass.
 
 ## Running the Tests
 
@@ -96,4 +105,6 @@ python -m pytest -v -s 2> "$env:TEMP\calculator_test_warnings.log"
 - `-s`: Disables output capture.
 - `2>`: Redirects standard error to the specified log file.
 
-**Release condition:** All automated tests pass before v0.2 is finalized.
+## Release Condition
+
+All testing requirements (TR-01 through TR-05) must pass automated verification before v0.2 is considered complete.
