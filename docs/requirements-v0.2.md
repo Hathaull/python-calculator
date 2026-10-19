@@ -93,6 +93,8 @@ tests/
 - Existing tests can be rerun after code changes.
 - All automated tests pass.
 
+---
+
 ## Running the Tests
 
 From the project root, with the virtual environment activated and `src/` available on Python's import path, run in PowerShell:
