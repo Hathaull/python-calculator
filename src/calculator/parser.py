@@ -1,34 +1,121 @@
-"""Parse an operation after the equals button is pressed"""
+
+"""Parse an operation after the equals button is pressed."""
+
 from . import evaluator as ev
 
+
 operations = {
-        "+": ev.add,
-        "x": ev.multiply, 
-        "-": ev.subtract,
-        "÷": ev.divide 
+    "+": (ev.add, 1),
+    "x": (ev.multiply, 2),
+    "-": (ev.subtract, 1),
+    "÷": (ev.divide, 2)
 }
 
+highest = max(value[1] for value in operations.values())
+
+
+def is_number(s):
+    try:
+        float(s)
+        return True
+    except ValueError:
+        return False
+
+
+def bracket(ex: str, curr_index: int) -> tuple[float, int]:
+    bracket_count = 0
+    parts = ex.split()
+
+    for i, token in enumerate(parts):
+        if token == "(":
+            bracket_count += 1
+        elif token == ")":
+            bracket_count -= 1
+
+        if bracket_count == 0:
+            pack = " ".join(parts[1:i])
+            return (parse(pack), curr_index + i)
+
+
 def parse(ex: str) -> float:
-    for i in range(len(ex)): 
-        entry = ex[i]
-        if entry in operations:
-            left = float(ex[:i])
-            right = float(ex[i+1:])
-            return operations[entry](left,right)
-                
-    return float(ex)
+    num_stack = []
+    op_stack = []
+    parts = ex.split()
+    curr_op = ""
+    i = 0
+
+    while i < len(parts):
+        curr_token = parts[i]
+
+        if curr_token == "(":
+            pack = " ".join(parts[i:])
+            curr_token, i = bracket(pack, i)
+
+        if is_number(curr_token):
+            num_stack.append(float(curr_token))
+
+            if (
+                len(num_stack) > len(op_stack)
+                and op_stack
+                and operations[curr_op][1] == highest
+            ):
+                calculate(num_stack, op_stack)
+
+                if op_stack:
+                    curr_op = op_stack[-1]
+                else:
+                    curr_op = ""
+
+        elif curr_token in operations:
+            if ((len(num_stack) - len(op_stack)) == 1
+                and curr_op
+                and operations[curr_op][1] >= operations[curr_token][1]
+            ):
+                calculate(num_stack, op_stack)
+
+            op_stack.append(curr_token)
+            curr_op = curr_token
+
+        i += 1
+
+    if num_stack and op_stack:
+        calculate(num_stack, op_stack)
+
+    return num_stack.pop()
+
+
+def calculate(numbers: list[float], operators: list[str]) -> None:
+    right = numbers.pop()
+    left = numbers.pop()
+    op = operators.pop()
+
+    result = operations[op][0](left, right)
+    numbers.append(result)
+
+
+# Pre-BEDMAS function
+def chained_operations(ex: str) -> float:
+    parts = ex.split()
+    accumulator = float(parts[0])
+
+    for i in range(1, len(parts)):
+        if parts[i] in operations:
+            curr_op = parts[i]
+        else:
+            right_operand = float(parts[i])
+            accumulator = operations[curr_op][0](accumulator, right_operand)
+
+    return accumulator
+
 
 def isValid(ex: str) -> bool:
     parts = ex.split()
-    opcount = 0 
+    opcount = 0
+
     for i in range(len(parts)):
         if parts[i] in operations:
             opcount += 1
+
     numcount = len(parts) - opcount
 
     return True if opcount < numcount else False
-
-
-
-
-
