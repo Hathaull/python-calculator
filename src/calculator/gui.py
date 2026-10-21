@@ -33,6 +33,8 @@ class CalculatorGUI(ctk.CTk):
         else:
             if entry in ["+","x","-","÷"]:
                 self.add_operation(entry)
+            elif entry in ["(", ")"]:
+                self.add_brackets(entry)
             else: 
                 self.add_digit(entry)
 
@@ -41,7 +43,8 @@ class CalculatorGUI(ctk.CTk):
         if entry.isdigit() and len(input) >= 2 and input[lastindex] == "0" and input[lastindex - 1] == " ":
             self.update_input(entry, lastindex)
         else:
-            self.input.insert("end", entry)
+            if input[lastindex] != ")":
+                self.input.insert("end", entry)
 
 
     def add_operation(self, entry):
@@ -49,13 +52,26 @@ class CalculatorGUI(ctk.CTk):
         op = " "+entry+" "
         if input[lastindex] == " ": 
             lastop = input[lastindex-1]
-            if (lastop == "÷" or lastop == "x") and entry == "-":
+            if (lastop == "÷" or lastop == "x" or lastop == "(") and entry == "-":
                 self.input.insert("end",entry)
             else:
                 self.update_input(op, lastindex-2)
         else:
             self.input.insert("end",op)
-        
+
+    def add_brackets(self, entry):
+        input, lastindex = self.get_input_info()
+        if entry == "(":
+            op = entry+" "            
+            if input[lastindex] == " ":
+                self.input.insert("end",op)
+            elif input == "0":
+                self.update_input(op)
+        elif entry == ")" and (input[lastindex].isdigit() or input[lastindex] == ")"):
+            op = " "+entry
+            self.input.insert("end",op)
+
+
     # remove an entry 
     def del_entry(self):
         self.hide_error()
@@ -114,27 +130,33 @@ class CalculatorGUI(ctk.CTk):
         # numbers
         for i in range(1,10):
             self.button = ctk.CTkButton(self, text=str(i), command=lambda i=i: self.add_entry(str(i)), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12,border_width=1, fg_color="#1C3027", hover_color="#305440")
-            self.button.grid(row=5+(-i // 3), column=(i-1)%3, padx=10, pady=10)
+            self.button.grid(row=6+(-i // 3), column=(i-1)%3, padx=10, pady=10)
         
         # operations
         for i in range(4):
             self.button = ctk.CTkButton(self, text=operations[i], command=lambda i=i: self.add_entry(operations[i]), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12,border_width=1, fg_color="#24543B", hover_color="#3A7A56")
-            self.button.grid(row=i+2, column=3, padx=10, pady=10)
+            self.button.grid(row=i+3, column=3, padx=10, pady=10)
 
         self.button = ctk.CTkButton(self, text="0", command=lambda: self.add_entry("0"), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12,border_width=1, fg_color="#1C3027", hover_color="#305440")
-        self.button.grid(row=5, column=0, padx=10, pady=10)
+        self.button.grid(row=6, column=0, padx=10, pady=10)
 
         self.button = ctk.CTkButton(self, text=".", command=lambda: self.add_entry("."), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12,border_width=1, fg_color="#1C3027", hover_color="#305440")
-        self.button.grid(row=5, column=1, padx=10, pady=10)
+        self.button.grid(row=6, column=1, padx=10, pady=10)
 
         self.button = ctk.CTkButton(self, text="=", command=lambda: self.calc(), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12,border_width=1, fg_color="#15803D", hover_color="#16A34A")
-        self.button.grid(row=5, column=2, padx=10, pady=10)
+        self.button.grid(row=6, column=2, padx=10, pady=10)
+
+        self.button = ctk.CTkButton(self, text="(", command=lambda: self.add_entry("("), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12,border_width=1, fg_color="#37483D", hover_color="#4B6353")
+        self.button.grid(row=2, column=0, padx=10, pady=10)
+                
+        self.button = ctk.CTkButton(self, text=")", command=lambda: self.add_entry(")"), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12,border_width=1, fg_color="#37483D", hover_color="#4B6353")
+        self.button.grid(row=2, column=1, padx=10, pady=10)
 
         self.button = ctk.CTkButton(self, text="del", command=lambda: self.del_entry(), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12,border_width=1, fg_color="#37483D", hover_color="#4B6353")
-        self.button.grid(row=6, column=0, padx=10, pady=10, sticky="ew",columnspan=2)
+        self.button.grid(row=2, column=2, padx=10, pady=10)
         
         self.button = ctk.CTkButton(self, text="clr", command=lambda: self.clear(), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12,border_width=1, fg_color="#37483D", hover_color="#4B6353")
-        self.button.grid(row=6, column=2, padx=10, pady=10, sticky="ew",columnspan=2)
+        self.button.grid(row=2, column=3, padx=10, pady=10)
 
 
 

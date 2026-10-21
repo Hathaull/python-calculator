@@ -33,8 +33,8 @@ def bracket(ex: str, curr_index: int) -> tuple[float, int]:
             bracket_count -= 1
 
         if bracket_count == 0:
-            pack = " ".join(parts[1:i])
-            return (parse(pack), curr_index + i)
+            inner_exp = " ".join(parts[1:i])
+            return (parse(inner_exp), curr_index + i)
 
 
 def parse(ex: str) -> float:
@@ -48,8 +48,8 @@ def parse(ex: str) -> float:
         curr_token = parts[i]
 
         if curr_token == "(":
-            pack = " ".join(parts[i:])
-            curr_token, i = bracket(pack, i)
+            remaining = " ".join(parts[i:])
+            curr_token, i = bracket(remaining, i)
 
         if is_number(curr_token):
             num_stack.append(float(curr_token))
