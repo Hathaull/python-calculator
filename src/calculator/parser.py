@@ -111,11 +111,33 @@ def chained_operations(ex: str) -> float:
 def isValid(ex: str) -> bool:
     parts = ex.split()
     opcount = 0
+    bracketcount = 0 
+    has_bracket_error = False
 
+    #check 
     for i in range(len(parts)):
         if parts[i] in operations:
             opcount += 1
+        if parts[i] == "(" or parts[i] == ")":
+            bracketcount += 1
 
-    numcount = len(parts) - opcount
+    bracket_balance = 0
+
+    for i in range(len(parts)):
+         if parts[i] == "(":
+                bracket_balance += 1
+         elif parts[i] == ")":
+                bracket_balance -= 1
+
+         if bracket_balance < 0:
+             has_bracket_error = True
+
+    if bracket_balance != 0:
+        has_bracket_error = True
+
+    if has_bracket_error:
+        raise ValueError("Unexpected closing parenthesis")
+
+    numcount = len(parts) - opcount - bracketcount
 
     return True if opcount < numcount else False
