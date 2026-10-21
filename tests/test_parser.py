@@ -1,34 +1,97 @@
 import pytest
-from calculator import parser as p
+from calculator.parser import parse, isValid
 
 #Test functions for parser 
 def test_parse_addition():
-    assert p.parse("3 + 2") == 5.0
+    assert parse("3 + 2") == 5.0
 
 def test_parse_subtraction():
-    assert p.parse("3 - 2") == 1.0
+    assert parse("3 - 2") == 1.0
 
 def test_parse_multiplication():
-    assert p.parse("3 x 2") == 6.0
+    assert parse("3 x 2") == 6.0
 
 def test_parse_division():
-    assert p.parse("3 ÷ 2") == 1.5
+    assert parse("3 ÷ 2") == 1.5
 
 def test_negative():
-    assert p.parse("3 x -2") == -6.0
+    assert parse("3 x -2") == -6.0
 
 def test_division_by_zero():
     with pytest.raises(ZeroDivisionError):
-        p.parse("10 ÷ 0")
+        parse("10 ÷ 0")
 
 def test_invalid_decimal():
     with pytest.raises(ValueError):
-        p.parse("3.2.5 + 2")
-
+        parse("3.2.5 + 2")
 
 #Test functions for isValid
 def test_isValid_valid_expression():
-    assert p.isValid("3 x 6")
+    assert isValid("3 x 6")
 
 def test_isValid_invalid_expression():
-    assert not p.isValid("3 + ")
+    assert not isValid("3 + ")
+
+import pytest
+from calculator.parser import parse, isValid
+
+
+# 1. Chained operations
+@pytest.mark.parametrize("expression, expected", [
+    ("3 + 3 + 2", 8),
+    ("10 - 3 - 2", 5),
+])
+def test_chained_operations(expression, expected):
+    assert parse(expression) == expected
+
+
+# 2. BEDMAS precedence
+@pytest.mark.parametrize("expression, expected", [
+    ("3 + 5 x 2", 13),
+    ("20 ÷ 5 x 2", 8),
+])
+def test_bedmas(expression, expected):
+    assert parse(expression) == expected
+
+
+# 3. Simple parentheses
+@pytest.mark.parametrize("expression, expected", [
+    ("( 3 + 5 ) x 2", 16),
+    ("20 ÷ ( 2 + 3 )", 4),
+])
+def test_simple_parentheses(expression, expected):
+    assert parse(expression) == expected
+
+
+# 4. Nested parentheses
+@pytest.mark.parametrize("expression, expected", [
+    ("3 x ( 5 + ( 2 x 4 ) )", 39),
+    ("( ( 3 + 2 ) x 4 ) - 5", 15),
+])
+def test_nested_parentheses(expression, expected):
+    assert parse(expression) == expected
+
+
+# 5. Negative numbers and decimals
+@pytest.mark.parametrize("expression, expected", [
+    ("( -5 + 3 )", -2),
+    ("1.5 + 2.5 x 2", 6.5),
+])
+def test_negative_and_decimal(expression, expected):
+    assert parse(expression) == expected
+
+
+# 6. Expression validation
+@pytest.mark.parametrize("expression", [
+    "( 3 + 2",
+    "3 + 2 )",
+])
+def test_invalid_parentheses(expression):
+    with pytest.raises(ValueError):
+        isValid(expression)
+
+
+# 7. Division by zero
+def test_division_by_zero_parentheses():
+    with pytest.raises(ZeroDivisionError):
+        parse("10 ÷ ( 5 - 5 )")

@@ -51,22 +51,7 @@ def parse(ex: str) -> float:
             remaining = " ".join(parts[i:])
             curr_token, i = bracket(remaining, i)
 
-        if is_number(curr_token):
-            num_stack.append(float(curr_token))
-
-            if (
-                len(num_stack) > len(op_stack)
-                and op_stack
-                and operations[curr_op][1] == highest
-            ):
-                calculate(num_stack, op_stack)
-
-                if op_stack:
-                    curr_op = op_stack[-1]
-                else:
-                    curr_op = ""
-
-        elif curr_token in operations:
+        if curr_token in operations:
             if ((len(num_stack) - len(op_stack)) == 1
                 and curr_op
                 and operations[curr_op][1] >= operations[curr_token][1]
@@ -75,6 +60,23 @@ def parse(ex: str) -> float:
 
             op_stack.append(curr_token)
             curr_op = curr_token
+        elif is_number(curr_token):
+            num_stack.append(float(curr_token))
+      
+            if (
+                len(num_stack) > len(op_stack)
+                and op_stack
+                and operations[curr_op][1] == highest
+            ):
+                calculate(num_stack, op_stack)
+      
+                if op_stack:
+                    curr_op = op_stack[-1]
+                else:
+                    curr_op = ""
+        else:
+            raise ValueError("Invalid token") 
+         
 
         i += 1
 
