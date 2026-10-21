@@ -96,6 +96,75 @@ def test_clear_hides_error(app):
     assert app.input.get() == "0"
     assert not app.error_label.winfo_manager()
 
+# 1. Simple parentheses and calculation
+def test_simple_parentheses(app):
+    for entry in ["(", "3", "+", "5", ")", "x", "2"]:
+        app.add_entry(entry)
+
+    assert app.input.get() == "( 3 + 5 ) x 2"
+
+    app.calc()
+    assert app.input.get() == "16"
+
+
+# 2. Nested parentheses
+def test_nested_parentheses(app):
+    for entry in ["3", "x", "(", "5", "+", "(", "2", "x", "4", ")", ")"]:
+        app.add_entry(entry)
+
+    assert app.input.get() == "3 x ( 5 + ( 2 x 4 ) )"
+
+    app.calc()
+    assert app.input.get() == "39"
+
+
+# 3. Negative number inside parentheses
+def test_negative_parentheses(app):
+    for entry in ["(", "-", "5", "+", "3", ")"]:
+        app.add_entry(entry)
+
+    assert app.input.get() == "( -5 + 3 )"
+
+    app.calc()
+    assert app.input.get() == "-2"
+
+
+# 4. Backspace with parentheses
+def test_delete_parentheses(app):
+    for entry in ["(", "3", "+", "2", ")"]:
+        app.add_entry(entry)
+
+    app.del_entry()
+    assert app.input.get() == "( 3 + 2"
+
+    app.del_entry()
+    assert app.input.get() == "( 3 + "
+
+    app.clear()
+    assert app.input.get() == "0"
+
+
+# 5. Invalid parentheses error
+def test_unmatched_parentheses_error(app):
+    for entry in ["(", "3", "+", "2"]:
+        app.add_entry(entry)
+
+    app.calc()
+
+    assert app.error_label.cget("text") == "Invalid expression"
+    assert app.input.get() == "( 3 + 2"
+
+
+# 6. Division by zero inside parentheses
+def test_parentheses_division_by_zero(app):
+    for entry in ["1", "0", "÷", "(", "5", "-", "5", ")"]:
+        app.add_entry(entry)
+
+    app.calc()
+
+    assert app.error_label.cget("text") == "Cannot divide by zero"
+    assert app.input.get() == "10 ÷ ( 5 - 5 )"
+
     
 
 

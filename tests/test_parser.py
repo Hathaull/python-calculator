@@ -32,10 +32,6 @@ def test_isValid_valid_expression():
 def test_isValid_invalid_expression():
     assert not isValid("3 + ")
 
-import pytest
-from calculator.parser import parse, isValid
-
-
 # 1. Chained operations
 @pytest.mark.parametrize("expression, expected", [
     ("3 + 3 + 2", 8),
