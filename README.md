@@ -114,6 +114,8 @@ The calculator intentionally starts small and evolves into a more sophisticated 
 
 ## Project Status
 
-**Current stage: v0.2 — Automated testing.**
+**Current stage: v0.4 — Web Application Development..**
 
-The initial repository structure and development environment are being established. Application functionality has not yet been implemented.
+Version 0.3.0 has been completed and released, including chained arithmetic operations, BEDMAS operator precedence, nested parentheses, GUI integration, and automated testing.
+
+Version 0.4 will extend the existing Python Calculator into a web application using React, TypeScript, Vite, Tailwind CSS, and FastAPI, while reusing the existing Python calculation engine.
