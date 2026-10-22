@@ -9,25 +9,27 @@ New functionality shall be verified through automated tests using `pytest`.
 ## Functional Requirements
 
 ### FR-05: Chained Operations
+
 - The calculator shall support multiple arithmetic operations in a single expression.
 - Operations of equal precedence shall be evaluated from left to right.
 
 **Acceptance Criteria:**
-- Entering `3 + 3 - 2 =` displays `4`.
-- Entering `5 x 3 ÷ 2 =` displays `7.5`.
+- Entering `3 + 3 + 2 =` displays `8`.
+- Entering `10 - 3 - 2 =` displays `5`.
 - Automated tests verify chained operations.
 
 ### FR-06: Operator Precedence (BEDMAS)
+
 - The calculator shall evaluate multiplication and division before addition and subtraction.
 - Operators with equal precedence shall be evaluated from left to right.
 
 **Acceptance Criteria:**
 - Entering `3 + 5 x 2 =` displays `13`.
-- Entering `10 - 6 ÷ 2 =` displays `7`.
-- Entering `3 x 5 ÷ 3 =` displays `5`.
+- Entering `20 ÷ 5 x 2 =` displays `8`.
 - Automated tests verify operator precedence.
 
 ### FR-07: Parentheses
+
 - The calculator shall support expressions containing parentheses `()`.
 - Expressions inside parentheses shall be evaluated before surrounding operations.
 - The calculator shall support nested parentheses.
@@ -35,10 +37,13 @@ New functionality shall be verified through automated tests using `pytest`.
 
 **Acceptance Criteria:**
 - Entering `(3 + 5) x 2 =` displays `16`.
-- Entering `3 x (5 - 2) =` displays `9`.
+- Entering `20 ÷ (2 + 3) =` displays `4`.
+- Entering `3 x (5 + (2 x 4)) =` displays `39`.
 - Entering `((3 + 2) x 4) - 5 =` displays `15`.
-- Invalid expressions such as `(3 + 5` display an error message.
-- Automated tests verify parentheses and nested expressions.
+- Entering `(-5 + 3) =` displays `-2`.
+- Invalid expressions such as `(3 + 2` display an error message.
+- Entering `10 ÷ (5 - 5) =` displays the error message `Cannot divide by zero`.
+- Automated tests verify parentheses, nested expressions, and related error handling.
 
 ---
 
