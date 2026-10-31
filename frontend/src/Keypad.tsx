@@ -1,30 +1,36 @@
-function Keypad(){
+type KeypadProps = {
+    onPress: (value: string) => void;
+};
+
+function Keypad({ onPress }: KeypadProps){
+
+
     return(
         <div className="grid grid-cols-4 gap-2 w-full">
-            <button className="calc-button calc-clear">C</button>
-            <button className="calc-button calc-operation">(</button>
-            <button className="calc-button calc-operation">)</button>
-            <button className="calc-button calc-operation">÷</button>
+            <button className="calc-button calc-clear" onClick={() => onPress("C")}>C</button>
+            <button className="calc-button calc-operation" onClick={() => onPress("(")}>(</button>
+            <button className="calc-button calc-operation" onClick={() => onPress(")")}>)</button>
+            <button className="calc-button calc-operation" onClick={() => onPress("÷")}>÷</button>
 
-            <button className="calc-button calc-number">7</button>
-            <button className="calc-button calc-number">8</button>
-            <button className="calc-button calc-number">9</button>
-            <button className="calc-button calc-operation">×</button>
+            <button className="calc-button calc-number" onClick={() => onPress("7")}>7</button>
+            <button className="calc-button calc-number" onClick={() => onPress("8")}>8</button>
+            <button className="calc-button calc-number" onClick={() => onPress("9")}>9</button>
+            <button className="calc-button calc-operation" onClick={() => onPress("×")}>×</button>
 
-            <button className="calc-button calc-number">4</button>
-            <button className="calc-button calc-number">5</button>
-            <button className="calc-button calc-number">6</button>
-            <button className="calc-button calc-operation">−</button>
+            <button className="calc-button calc-number" onClick={() => onPress("4")}>4</button>
+            <button className="calc-button calc-number" onClick={() => onPress("5")}>5</button>
+            <button className="calc-button calc-number" onClick={() => onPress("6")}>6</button>
+            <button className="calc-button calc-operation" onClick={() => onPress("−")}>−</button>
 
-            <button className="calc-button calc-number">1</button>
-            <button className="calc-button calc-number">2</button>
-            <button className="calc-button calc-number">3</button>
-            <button className="calc-button calc-operation">+</button>
+            <button className="calc-button calc-number" onClick={() => onPress("1")}>1</button>
+            <button className="calc-button calc-number" onClick={() => onPress("2")}>2</button>
+            <button className="calc-button calc-number" onClick={() => onPress("3")}>3</button>
+            <button className="calc-button calc-operation" onClick={() => onPress("+")}>+</button>
 
-            <button className="calc-button calc-clear">⌫</button>
-            <button className="calc-button calc-number">0</button>
-            <button className="calc-button calc-number">.</button>
-            <button className="calc-button calc-equals">=</button>
+            <button className="calc-button calc-clear" onClick={() => onPress("⌫")}>⌫</button>
+            <button className="calc-button calc-number" onClick={() => onPress("0")}>0</button>
+            <button className="calc-button calc-number" onClick={() => onPress(".")}>.</button>
+            <button className="calc-button calc-equals" onClick={() => onPress("=")}>=</button>
         </div>
     )
 }
