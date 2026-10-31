@@ -3,7 +3,7 @@
 .calc-button {
   @apply h-14 text-xl rounded-lg font-semibold
          active:scale-95 transition
-         cursor-pointer text-white;
+         cursor-pointer;
 }
 
 .calc-number {
@@ -19,5 +19,5 @@
 }
 
 .calc-equals {
-  @apply bg-green-300 hover:bg-green-200;
+  @apply bg-green-300 hover:bg-green-400;
 }
