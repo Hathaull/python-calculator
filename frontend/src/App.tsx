@@ -1,10 +1,10 @@
+import Calculator from "./Calculator"
+
 function App() {
   return (
-     <div className="min-h-screen bg-[#091610] flex items-center justify-center">
-      <h1 className="text-3xl font-bold text-green-400">
-        Python Calculator
-      </h1>
-    </div>
+     <main className="min-h-screen bg-[#091610] flex flex-row justify-center items-center p-4 text-white">
+        <Calculator/>
+    </main>
   )
 }
 

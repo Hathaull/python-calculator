@@ -1,1 +1,23 @@
 @import "tailwindcss";
+
+.calc-button {
+  @apply h-14 text-xl rounded-lg font-semibold
+         active:scale-95 transition
+         cursor-pointer text-white;
+}
+
+.calc-number {
+  @apply bg-green-900 hover:bg-green-800;
+}
+
+.calc-operation {
+  @apply bg-green-700 hover:bg-green-600;
+}
+
+.calc-clear {
+  @apply bg-orange-300 hover:bg-orange-400;
+}
+
+.calc-equals {
+  @apply bg-green-300 hover:bg-green-200;
+}
