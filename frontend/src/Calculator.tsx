@@ -55,11 +55,11 @@ function Calculator() {
 
     if (lastIndex > 0 && expression != "( "){
         if(["+", "x", "-", "÷"].includes(expression[lastIndex-1])){
-            expression.slice(0, lastIndex-2)
+            setExpression(expression.slice(0, lastIndex-2))
         }else if(expression[lastIndex-1] == "(" || expression[lastIndex] == ")"){
-            expression.slice(0, lastIndex-1)
+            setExpression(expression.slice(0, lastIndex-1))
         }else{
-            expression.slice(0, lastIndex)
+            setExpression(expression.slice(0, lastIndex))
         }
     }
     else{
@@ -67,7 +67,7 @@ function Calculator() {
     }
   }
 
-   function calculate(): void{
+  function calculate(): void{
 
   }
 
