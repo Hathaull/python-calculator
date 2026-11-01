@@ -35,7 +35,6 @@ function Calculator() {
   }
 
   function addOperation(entry: string): void {
-   //
    const lastIndex = expression.length - 1
    const op = " "+entry+" "
 
@@ -103,14 +102,61 @@ function Calculator() {
     }
   }
 
-  function calculate(): void{
+  async function calculate(): Promise<void> {
     //API call for isValid
+    try{
+      const valid = await isValid(expression);
+      if (valid){
+          const res = await parse(expression)
+          setExpression(res)
+      }
+      else{
+        throw new Error("Invalid input")
+      }
 
-    //API call for parse
+    } catch (error){
+        console.error("Something went wrong:", error);
+    }
+  }
 
-    //Handle exceptions
+  async function isValid(exp: string): Promise<boolean>{
+      const response = await fetch("...", {
+      method:  "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        expression: exp
+      })
+    })
 
-    //Set expression to res 
+    if (!response.ok){
+      throw new Error("HTTP request failed")
+    }
+
+    const data = await response.json()
+    return data.valid
+
+  }
+
+  async function parse(exp: string): Promise<string>{
+      const response = await fetch("...", {
+      method:  "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        expression: exp
+      })
+    })
+
+    if (!response.ok){
+      const errorData = await response.json();
+      throw new Error(errorData.detail)
+    }
+
+    const data = await response.json()
+    return data.expression
   }
 
   function isNumberInput(value: string): boolean {
