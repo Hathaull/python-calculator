@@ -15,12 +15,12 @@ function Keypad({ onPress }: KeypadProps){
             <button className="calc-button calc-number" onClick={() => onPress("7")}>7</button>
             <button className="calc-button calc-number" onClick={() => onPress("8")}>8</button>
             <button className="calc-button calc-number" onClick={() => onPress("9")}>9</button>
-            <button className="calc-button calc-operation" onClick={() => onPress("×")}>×</button>
+            <button className="calc-button calc-operation" onClick={() => onPress("x")}>×</button>
 
             <button className="calc-button calc-number" onClick={() => onPress("4")}>4</button>
             <button className="calc-button calc-number" onClick={() => onPress("5")}>5</button>
             <button className="calc-button calc-number" onClick={() => onPress("6")}>6</button>
-            <button className="calc-button calc-operation" onClick={() => onPress("−")}>−</button>
+            <button className="calc-button calc-operation" onClick={() => onPress("-")}>−</button>
 
             <button className="calc-button calc-number" onClick={() => onPress("1")}>1</button>
             <button className="calc-button calc-number" onClick={() => onPress("2")}>2</button>

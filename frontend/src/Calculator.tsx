@@ -36,14 +36,50 @@ function Calculator() {
 
   function addOperation(entry: string): void {
    //
+   const lastIndex = expression.length - 1
+   const op = " "+entry+" "
+
+   if (expression[lastIndex] == " "){
+    const lastop = expression[lastIndex-1]
+    if ((lastop == "÷" || lastop == "x" || lastop == "(") && entry == "-"){
+      setExpression(expression+entry)
+    }
+    else{
+      setExpression(expression.slice(0,lastIndex-2)+op)
+    }
+   } else{
+    setExpression(expression+op)
+   }
   }
 
   function addBrackets(entry: string): void {
-    //
+    const lastIndex = expression.length - 1
+    if(entry == "("){
+      const bracket = entry+" "
+      if (expression[lastIndex] == " "){
+        setExpression(expression+bracket)
+      } 
+      else if (expression == "0"){
+        setExpression("( ")
+      }
+    }
+    else if (entry == ")" && (isNumberInput(expression[lastIndex]) || expression[lastIndex] == ")")){
+      const bracket = " "+entry
+      setExpression(expression+bracket)
+    }
+
   }
 
   function addDigit(entry: string): void{
-    //
+    const lastIndex = expression.length - 1
+    if (isNumberInput(entry) && expression.length >= 2 && expression[lastIndex] == "0" && expression[lastIndex-1] == " "){
+      setExpression(expression.slice(0, lastIndex)+entry)
+    }
+    else{
+      if (expression[lastIndex] != ")"){
+        setExpression(expression+entry)
+      }
+    }
   }
 
   function clearDisplay(): void{
@@ -68,7 +104,13 @@ function Calculator() {
   }
 
   function calculate(): void{
+    //API call for isValid
 
+    //API call for parse
+
+    //Handle exceptions
+
+    //Set expression to res 
   }
 
   function isNumberInput(value: string): boolean {
