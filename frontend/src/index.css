@@ -15,9 +15,9 @@
 }
 
 .calc-clear {
-  @apply bg-orange-300 hover:bg-orange-400;
+  @apply bg-orange-500 hover:bg-orange-300;
 }
 
 .calc-equals {
-  @apply bg-green-300 hover:bg-green-400;
+  @apply bg-green-500 hover:bg-green-300;
 }
