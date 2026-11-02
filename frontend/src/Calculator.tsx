@@ -1,9 +1,16 @@
 import Keypad from "./Keypad";
 import { Calculator as CalculatorIcon } from "lucide-react"
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 
 function Calculator() {
   const [expression, setExpression] = useState("0");
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  useEffect(()=>{
+    if(inputRef.current){
+      inputRef.current.scrollLeft = inputRef.current.scrollWidth - inputRef.current.clientWidth
+    }
+  }, [expression])
 
   function processInput(entry: string): void {
         if(expression == "0" && isNumberInput(entry)){
@@ -169,7 +176,7 @@ function Calculator() {
         <CalculatorIcon size={28} color="#86efac"/>
         <h1 className="text-3xl">CALCULATOR</h1>
       </div>
-      <input type="text" className="bg-green-950 w-full text-3xl p-4 rounded-lg text-right" value={expression} readOnly/>
+      <input ref={inputRef} type="text" className="bg-green-950 w-full text-3xl p-4 rounded-lg text-right" value={expression} readOnly/>
       <Keypad onPress={processInput}/>
     </div>
   );
