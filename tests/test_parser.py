@@ -91,3 +91,5 @@ def test_invalid_parentheses(expression):
 def test_division_by_zero_parentheses():
     with pytest.raises(ZeroDivisionError):
         parse("10 ÷ ( 5 - 5 )")
+
+# New test for parser go here
