@@ -8,7 +8,17 @@ operations = {
     "+": (ev.add, 1),
     "x": (ev.multiply, 2),
     "-": (ev.subtract, 1),
-    "÷": (ev.divide, 2)
+    "÷": (ev.divide, 2),
+    "^": (ev.power, 3),
+}
+
+scientific_functions = {
+    "√": ev.sqrt,
+    "sin": ev.sin,
+    "cos": ev.cos,
+    "tan": ev.tan,
+    "ln": ev.ln,
+    "log": ev.log
 }
 
 highest = max(value[1] for value in operations.values())
@@ -80,7 +90,7 @@ def parse(ex: str) -> float:
 
         i += 1
 
-    if num_stack and op_stack:
+    while op_stack:
         calculate(num_stack, op_stack)
 
     return num_stack.pop()

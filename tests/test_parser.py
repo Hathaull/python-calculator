@@ -93,3 +93,11 @@ def test_division_by_zero_parentheses():
         parse("10 ÷ ( 5 - 5 )")
 
 # New test for parser go here
+@pytest.mark.parametrize("expression, expected", [
+    ("2 ^ 3", 8),
+    ("2 x 3 ^ 2", 18),
+    ("2 + 3 ^ 2", 11),
+    ("( 2 + 3 ) ^ 2", 25),
+])
+def test_exponent(expression, expected):
+    assert parse(expression) == expected
