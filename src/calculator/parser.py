@@ -53,7 +53,6 @@ def parse(ex: str) -> float:
     parts = ex.split()
     curr_op = ""
     i = 0
-
     while i < len(parts):
         curr_token = parts[i]
 
@@ -65,25 +64,23 @@ def parse(ex: str) -> float:
             if ((len(num_stack) - len(op_stack)) == 1
                 and curr_op
                 and operations[curr_op][1] >= operations[curr_token][1]
+                and not (curr_op == "^" and curr_token == "^")
             ):
-                calculate(num_stack, op_stack)
+                if (curr_op == "^"):
+                    #Unwind 
+                    while (operations[curr_op][1] >= operations[curr_token][1]):
+                        calculate(num_stack, op_stack)
+                        if op_stack:
+                                curr_op = op_stack[-1]
+                        else:
+                                break
+                else: 
+                    calculate(num_stack, op_stack)
 
             op_stack.append(curr_token)
             curr_op = curr_token
         elif is_number(curr_token):
             num_stack.append(float(curr_token))
-      
-            if (
-                len(num_stack) > len(op_stack)
-                and op_stack
-                and operations[curr_op][1] == highest
-            ):
-                calculate(num_stack, op_stack)
-      
-                if op_stack:
-                    curr_op = op_stack[-1]
-                else:
-                    curr_op = ""
         else:
             raise ValueError("Invalid token") 
          
@@ -100,7 +97,6 @@ def calculate(numbers: list[float], operators: list[str]) -> None:
     right = numbers.pop()
     left = numbers.pop()
     op = operators.pop()
-
     result = operations[op][0](left, right)
     numbers.append(result)
 

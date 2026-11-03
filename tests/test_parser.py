@@ -101,3 +101,15 @@ def test_division_by_zero_parentheses():
 ])
 def test_exponent(expression, expected):
     assert parse(expression) == expected
+
+# New test for parser go here
+@pytest.mark.parametrize("expression, expected", [
+    ("2 ^ 3 ^ 2", 512),
+    ("2 ^ 3 ^ 2 x 4", 2048),
+    ("2 x 2 x 3 ^ 2 ^ 2 + 5", 329),
+    ("10 - 2 ^ 3 + 4", 6),
+    ("20 ÷ 2 ^ 2 + 3", 8),
+    ("2 + 3 x 2 ^ 3 + 4", 30),
+])
+def test_power_tower(expression, expected):
+    assert parse(expression) == expected
