@@ -83,6 +83,7 @@ class CalculatorGUI(ctk.CTk):
             self.input.insert("end",op)
 
     def add_scientific(self, entry):
+        self.hide_error()
         input, lastindex = self.get_input_info()
         if entry == "xʸ":
             self.add_operation("^")
