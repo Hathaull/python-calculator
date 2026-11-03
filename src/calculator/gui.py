@@ -12,7 +12,7 @@ class CalculatorGUI(ctk.CTk):
 
     def setup_window(self):
         self.title("Calculator")
-        self.geometry("400x432")
+        self.geometry("400x475")
         self.resizable(False, False)
         self.grid_columnconfigure((0,1,2,3), weight=1)
         self.configure(fg_color="#091612")
@@ -21,8 +21,13 @@ class CalculatorGUI(ctk.CTk):
         default_value = ctk.StringVar(value="0")
         self.input = ctk.CTkEntry(self, width=250, height=65, textvariable=default_value, justify="right", border_width=1, border_color="#374151",corner_radius=10, fg_color="#052E16", font=("Arial", 30), text_color="white")
         self.input.grid(row=0, column=0, columnspan=4, sticky="ew", pady=10, padx=10)
+
+        self.mode_toggle = ctk.CTkSegmentedButton(self, values=["Standard", "Scientific"], width=250, height=40, fg_color="#091612", selected_color="#15803D", unselected_color="#14532D", corner_radius=12, font=("Arial", 18), selected_hover_color="#15803D", unselected_hover_color="#14532D")
+        self.mode_toggle.grid(row=1,column=0,columnspan=4,padx=10, pady=5, sticky="ew")
+        self.mode_toggle.set("Standard")
+
         self.error_label = ctk.CTkLabel(self, text="", font=("Arial", 14), text_color="#FBBF24", fg_color="transparent")
-        self.error_label.grid(row=1, column=0, columnspan=4)
+        self.error_label.grid(row=2, column=0, columnspan=4)
         self.error_label.grid_remove()
 
 
@@ -131,36 +136,43 @@ class CalculatorGUI(ctk.CTk):
 
     def setup_buttons(self):
         operations = ["+","x","-","÷"]
-        
+        scientific_funcs = ["sin", "cos", "tan", "√", "ln", "log", "x²", "xʸ"]
+
+        # scientific functions:
+        for i in range(len(scientific_funcs)):
+            self.button = ctk.CTkButton(self, text=scientific_funcs[i],width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12, fg_color="#14532D", hover_color="#166534")
+            self.button.grid(row=3+(i // 4), column=i%4, padx=5, pady=5)
+            self.button.grid_remove()
+
         # numbers
         for i in range(1,10):
-            self.button = ctk.CTkButton(self, text=str(i), command=lambda i=i: self.add_entry(str(i)), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12,border_width=1, fg_color="#14532D", hover_color="#166534")
-            self.button.grid(row=6+(-i // 3), column=(i-1)%3, padx=5, pady=5)
+            self.button = ctk.CTkButton(self, text=str(i), command=lambda i=i: self.add_entry(str(i)), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12, fg_color="#14532D", hover_color="#166534")
+            self.button.grid(row=9+(-i // 3), column=(i-1)%3, padx=5, pady=5)
         
         # operations
         for i in range(4):
-            self.button = ctk.CTkButton(self, text=operations[i], command=lambda i=i: self.add_entry(operations[i]), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12,border_width=1, fg_color="#15803D", hover_color="#16A34A")
-            self.button.grid(row=i+3, column=3, padx=5, pady=5)
+            self.button = ctk.CTkButton(self, text=operations[i], command=lambda i=i: self.add_entry(operations[i]), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12, fg_color="#15803D", hover_color="#16A34A")
+            self.button.grid(row=i+6, column=3, padx=5, pady=5)
 
-        self.button = ctk.CTkButton(self, text="0", command=lambda: self.add_entry("0"), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12,border_width=1, fg_color="#14532D", hover_color="#166534")
-        self.button.grid(row=6, column=0, padx=5, pady=5)
+        self.button = ctk.CTkButton(self, text="0", command=lambda: self.add_entry("0"), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12, fg_color="#14532D", hover_color="#166534")
+        self.button.grid(row=9, column=0, padx=5, pady=5)
 
-        self.button = ctk.CTkButton(self, text=".", command=lambda: self.add_entry("."), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12,border_width=1, fg_color="#14532D", hover_color="#166534")
-        self.button.grid(row=6, column=1, padx=5, pady=5)
+        self.button = ctk.CTkButton(self, text=".", command=lambda: self.add_entry("."), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12, fg_color="#14532D", hover_color="#166534")
+        self.button.grid(row=9, column=1, padx=5, pady=5)
 
-        self.button = ctk.CTkButton(self, text="=", command=lambda: self.calc(), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12,border_width=1, fg_color="#22C55E", hover_color="#86EFAC")
-        self.button.grid(row=6, column=2, padx=5, pady=5)
+        self.button = ctk.CTkButton(self, text="=", command=lambda: self.calc(), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12, fg_color="#22C55E", hover_color="#86EFAC")
+        self.button.grid(row=9, column=2, padx=5, pady=5)
 
-        self.button = ctk.CTkButton(self, text="(", command=lambda: self.add_entry("("), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12,border_width=1, fg_color="#15803D", hover_color="#16A34A")
-        self.button.grid(row=2, column=0, padx=5, pady=5)
+        self.button = ctk.CTkButton(self, text="(", command=lambda: self.add_entry("("), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12, fg_color="#15803D", hover_color="#16A34A")
+        self.button.grid(row=5, column=0, padx=5, pady=5)
                 
-        self.button = ctk.CTkButton(self, text=")", command=lambda: self.add_entry(")"), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12,border_width=1, fg_color="#15803D", hover_color="#16A34A")
-        self.button.grid(row=2, column=1, padx=5, pady=5)
+        self.button = ctk.CTkButton(self, text=")", command=lambda: self.add_entry(")"), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12, fg_color="#15803D", hover_color="#16A34A")
+        self.button.grid(row=5, column=1, padx=5, pady=5)
 
-        self.button = ctk.CTkButton(self, text="del", command=lambda: self.del_entry(), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12,border_width=1, fg_color="#F97316", hover_color="#FDBA74")
-        self.button.grid(row=2, column=2, padx=5, pady=5)
+        self.button = ctk.CTkButton(self, text="del", command=lambda: self.del_entry(), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12, fg_color="#F97316", hover_color="#FDBA74")
+        self.button.grid(row=5, column=2, padx=5, pady=5)
         
-        self.button = ctk.CTkButton(self, text="clr", command=lambda: self.clear(), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12,border_width=1, fg_color="#F97316", hover_color="#FDBA74")
-        self.button.grid(row=2, column=3, padx=5, pady=5)
+        self.button = ctk.CTkButton(self, text="clr", command=lambda: self.clear(), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12, fg_color="#F97316", hover_color="#FDBA74")
+        self.button.grid(row=5, column=3, padx=5, pady=5)
 
 

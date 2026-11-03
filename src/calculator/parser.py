@@ -36,6 +36,9 @@ def bracket(ex: str, curr_index: int) -> tuple[float, int]:
     bracket_count = 0
     parts = ex.split()
 
+    if len(parts) >= 2 and parts[0] == "(" and parts[1] == ")":
+        raise ValueError("Empty expression")
+
     for i, token in enumerate(parts):
         if token == "(":
             bracket_count += 1
@@ -60,6 +63,8 @@ def parse(ex: str) -> float:
                 remaining = " ".join(parts[i+1:])
                 result, i = bracket(remaining, i+1)
                 curr_token = scientific_functions[curr_token](result)
+            else: 
+                raise ValueError("Scientific function requires parentheses")
                 
         if curr_token == "(":
             remaining = " ".join(parts[i:])

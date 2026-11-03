@@ -29,3 +29,5 @@ def api_parse(request: ExpressionRequest):
         return {"expression": result}
     except ZeroDivisionError:
         raise HTTPException(status_code=400, detail="Cannot divide by zero")
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
