@@ -139,13 +139,13 @@ class CalculatorGUI(ctk.CTk):
             if isValid(expression):
                 res = parse(expression)
             else:
-                raise ValueError()
+                raise ValueError("Invalid Expression")
         except ZeroDivisionError:
             self.error_label.configure(text="Cannot divide by zero")
             self.error_label.grid()
             return
-        except ValueError:
-            self.error_label.configure(text="Invalid expression")
+        except ValueError as e:
+            self.error_label.configure(text=str(e))
             self.error_label.grid()
             return
         if res.is_integer():
