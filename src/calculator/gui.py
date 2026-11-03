@@ -17,7 +17,7 @@ class CalculatorGUI(ctk.CTk):
 
     def setup_window(self):
         self.title("Calculator")
-        self.geometry("400x475")
+        self.geometry("400x490")
         self.resizable(False, False)
         self.grid_columnconfigure((0,1,2,3), weight=1)
         self.configure(fg_color="#091612")
@@ -27,7 +27,7 @@ class CalculatorGUI(ctk.CTk):
         self.input = ctk.CTkEntry(self, width=250, height=65, textvariable=default_value, justify="right", border_width=1, border_color="#374151",corner_radius=10, fg_color="#052E16", font=("Arial", 30), text_color="white")
         self.input.grid(row=0, column=0, columnspan=4, sticky="ew", pady=10, padx=10)
 
-        self.mode_toggle = ctk.CTkSegmentedButton(self, values=["Standard", "Scientific"], width=250, height=40, fg_color="#091612", selected_color="#15803D", unselected_color="#14532D", corner_radius=12, font=("Arial", 18), selected_hover_color="#15803D", unselected_hover_color="#14532D")
+        self.mode_toggle = ctk.CTkSegmentedButton(self, values=["Standard", "Scientific"], width=250, height=40, fg_color="#091612", selected_color="#15803D", unselected_color="#14532D", corner_radius=12, font=("Arial", 18), selected_hover_color="#15803D", unselected_hover_color="#14532D", command=self.toggle_mode)
         self.mode_toggle.grid(row=1,column=0,columnspan=4,padx=10, pady=5, sticky="ew")
         self.mode_toggle.set("Standard")
 
@@ -35,6 +35,17 @@ class CalculatorGUI(ctk.CTk):
         self.error_label.grid(row=2, column=0, columnspan=4)
         self.error_label.grid_remove()
 
+    def toggle_mode(self, mode):
+        if mode == "Scientific":
+            self.geometry("400x615")
+        else:
+            self.geometry("400x490")
+        for button in self.scientific_buttons:
+            if mode == "Scientific":
+                button.grid()
+            else:
+                button.grid_remove()
+    
 
     # update the entry field
     def add_entry(self, entry):
@@ -70,6 +81,20 @@ class CalculatorGUI(ctk.CTk):
                 self.update_input(op, lastindex-2)
         else:
             self.input.insert("end",op)
+
+    def add_scientific(self, entry):
+        input, lastindex = self.get_input_info()
+        if entry == "xʸ":
+            self.add_operation("^")
+        elif entry == "x²":
+            self.add_operation("^")
+            self.add_digit("2")
+        else:
+            sci = entry + " ( "
+            if input[lastindex] == " ":
+                self.input.insert("end",sci)
+            elif input == "0":
+                self.update_input(sci)
 
     def add_brackets(self, entry):
         input, lastindex = self.get_input_info()
@@ -125,7 +150,7 @@ class CalculatorGUI(ctk.CTk):
             return
         if res.is_integer():
             res = int(res)
-        self.update_input(str(res))
+        self.update_input(f"{res:.12g}")
 
     #Helper functions 
     def hide_error(self):
@@ -143,11 +168,15 @@ class CalculatorGUI(ctk.CTk):
         operations = ["+","x","-","÷"]
         scientific_funcs = ["sin", "cos", "tan", "√", "ln", "log", "x²", "xʸ"]
 
+        self.scientific_buttons = []
+
+
         # scientific functions:
         for i in range(len(scientific_funcs)):
-            self.button = ctk.CTkButton(self, text=scientific_funcs[i],width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12, fg_color="#14532D", hover_color="#166534")
+            self.button = ctk.CTkButton(self, text=scientific_funcs[i], command=lambda i=i: self.add_scientific(scientific_funcs[i]), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12, fg_color="#14532D", hover_color="#166534")
             self.button.grid(row=3+(i // 4), column=i%4, padx=5, pady=5)
             self.button.grid_remove()
+            self.scientific_buttons.append(self.button)
 
         # numbers
         for i in range(1,10):
