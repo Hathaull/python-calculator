@@ -10,6 +10,11 @@ class CalculatorGUI(ctk.CTk):
         self.setupEntry()
         self.setup_buttons()
 
+    def destroy(self):
+        for callback_id in self.tk.call("after", "info"):
+            self.after_cancel(callback_id)
+        super().destroy()
+
     def setup_window(self):
         self.title("Calculator")
         self.geometry("400x475")
