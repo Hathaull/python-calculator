@@ -113,3 +113,26 @@ def test_exponent(expression, expected):
 ])
 def test_power_tower(expression, expected):
     assert parse(expression) == expected
+
+
+@pytest.mark.parametrize("expression, expected", [
+    ("√ ( 9 )", 3),
+    ("sin ( 30 )", 0.5),
+    ("cos ( 60 )", 0.5),
+    ("tan ( 45 )", 1),
+    ("ln ( 1 )", 0),
+    ("log ( 100 )", 2),
+])
+def test_scientific_functions(expression, expected):
+    assert parse(expression) == pytest.approx(expected)
+
+@pytest.mark.parametrize("expression, expected",[
+    ("√ ( 4 + 5 )", 3),
+    ("sin ( 30 + 60 )", 1),
+    ("cos ( 0 ) + 2", 3),
+    ("2 x tan ( 45 )", 2),
+    ("ln ( log ( 100 ) )", 0.6931471805599453),
+    ("log ( 10 ^ 3 )", 3),
+])
+def test_scientific_mixed(expression, expected):
+    assert parse(expression) == pytest.approx(expected)

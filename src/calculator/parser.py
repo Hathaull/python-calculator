@@ -55,7 +55,12 @@ def parse(ex: str) -> float:
     i = 0
     while i < len(parts):
         curr_token = parts[i]
-
+        if curr_token in scientific_functions:
+            if i+1 < len(parts) and parts[i+1] == "(":
+                remaining = " ".join(parts[i+1:])
+                result, i = bracket(remaining, i+1)
+                curr_token = scientific_functions[curr_token](result)
+                
         if curr_token == "(":
             remaining = " ".join(parts[i:])
             curr_token, i = bracket(remaining, i)
