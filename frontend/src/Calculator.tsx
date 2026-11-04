@@ -1,9 +1,11 @@
 import Keypad from "./Keypad";
+import Sidebar from "./Sidebar";
 import { Calculator as CalculatorIcon } from "lucide-react"
 import { useState, useEffect, useRef } from "react";
 
 function Calculator() {
   const [expression, setExpression] = useState("0");
+  const [toggle, setToggle] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(()=>{
@@ -39,6 +41,10 @@ function Calculator() {
                 addDigit(entry)
             }
         }
+  }
+
+  function processScientific(entry: string): void {
+    entry
   }
 
   function addOperation(entry: string): void {
@@ -171,13 +177,19 @@ function Calculator() {
   }
   
   return (
-    <div className="flex flex-col gap-4 bg-[#091612] p-6 rounded-xl w-96 border-3 border-green-400">
+<div className={`flex flex-col gap-4 bg-[#091612] p-6 rounded-xl border-3 border-green-400 ${toggle ? "w-[608px]" : "w-96"}`}>      
       <div className="flex items-center gap-2">
         <CalculatorIcon size={28} color="#86efac"/>
-        <h1 className="text-3xl">CALCULATOR</h1>
+        <h1 className="text-2xl">CALCULATOR</h1>
+
+        <button className={`calc-mode ml-auto ${!toggle ? "calc-mode-active" : ""}`} onClick={()=>setToggle(false)}>Standard</button>
+        <button className={`calc-mode ${toggle ? "calc-mode-active" : ""}`} onClick={()=>setToggle(true)}>Scientific</button>
       </div>
       <input ref={inputRef} type="text" className="bg-green-950 w-full text-3xl p-4 rounded-lg text-right" value={expression} readOnly/>
-      <Keypad onPress={processInput}/>
+      <div className="flex gap-2 p-4 justify-center">
+        <Sidebar onPress={processScientific} scientific={toggle}/>
+        <Keypad onPress={processInput}/>
+      </div>
     </div>
   );
 }
