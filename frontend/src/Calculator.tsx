@@ -177,7 +177,7 @@ function Calculator() {
   }
   
   return (
-<div className={`flex flex-col gap-4 bg-[#091612] p-6 rounded-xl border-3 border-green-400 ${toggle ? "w-[608px]" : "w-96"}`}>      
+<div className={`flex flex-col gap-4 bg-[#091612] p-6 rounded-xl border-3 transition-[width] duration-300 ease-in-out border-green-400 ${toggle ? "w-[608px]" : "w-96"}`}>      
       <div className="flex items-center gap-2">
         <CalculatorIcon size={28} color="#86efac"/>
         <h1 className="text-2xl">CALCULATOR</h1>
