@@ -48,6 +48,23 @@ function Calculator() {
 
   function processScientific(entry: string): void {
     setError("")
+    const lastIndex = expression.length - 1
+    if (entry == "xʸ"){
+      addOperation("^")
+    }else if(entry == "x²"){
+      if(expression[lastIndex] != " "){
+          setExpression(expression + " ^ 2");
+      }
+    }else{
+      const sci = entry + " ( "
+      if (expression[lastIndex] == " "){
+        setExpression(expression+sci)
+      }
+      else if(expression == "0"){
+        setExpression(sci)
+      }
+    }
+
 
   }
 
@@ -57,7 +74,7 @@ function Calculator() {
 
    if (expression[lastIndex] == " "){
     const lastop = expression[lastIndex-1]
-    if ((lastop == "÷" || lastop == "x" || lastop == "(") && entry == "-"){
+    if ((lastop == "÷" || lastop == "x" || lastop == "(" || lastop == "^") && entry == "-"){
       setExpression(expression+entry)
     }
     else{
@@ -127,7 +144,8 @@ function Calculator() {
       const valid = await isValid(expression);
       if (valid){
           const res = await parse(expression)
-          setExpression(res)
+          const rounded = Number(Number(res).toFixed(12));
+          setExpression(rounded.toString())
       }
       else{
         throw new Error("Invalid input")
@@ -150,7 +168,8 @@ function Calculator() {
     })
 
     if (!response.ok){
-      throw new Error("HTTP request failed")
+      const errorData = await response.json();
+      throw new Error(errorData.detail)
     }
 
     const data = await response.json()

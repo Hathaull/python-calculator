@@ -19,8 +19,11 @@ class ExpressionRequest(BaseModel):
 
 @app.post("/verify")
 def api_isValid(request: ExpressionRequest):
-    result = isValid(request.expression)
-    return {"valid": result}
+    try: 
+        result = isValid(request.expression)
+        return {"valid": result}
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
 
 @app.post("/calculate")
 def api_parse(request: ExpressionRequest):

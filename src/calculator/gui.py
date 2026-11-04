@@ -75,7 +75,7 @@ class CalculatorGUI(ctk.CTk):
         op = " "+entry+" "
         if input[lastindex] == " ": 
             lastop = input[lastindex-1]
-            if (lastop == "÷" or lastop == "x" or lastop == "(") and entry == "-":
+            if (lastop == "÷" or lastop == "x" or lastop == "(" or lastop == "^") and entry == "-":
                 self.input.insert("end",entry)
             else:
                 self.update_input(op, lastindex-2)

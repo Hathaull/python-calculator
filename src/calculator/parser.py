@@ -154,7 +154,7 @@ def isValid(ex: str) -> bool:
         has_bracket_error = True
 
     if has_bracket_error:
-        raise ValueError("Unexpected closing parenthesis")
+        raise ValueError("Mismatched parenthesis")
 
     numcount = len(parts) - opcount - bracketcount
 

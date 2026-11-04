@@ -84,7 +84,7 @@ def test_invalid_expression_error(app):
     app.update_input("3 + + 2")
     app.calc()
 
-    assert app.error_label.cget("text") == "Invalid expression"
+    assert app.error_label.cget("text") == "Invalid Expression"
     assert app.input.get() == "3 + + 2"
 
 def test_clear_hides_error(app):
@@ -151,7 +151,7 @@ def test_unmatched_parentheses_error(app):
 
     app.calc()
 
-    assert app.error_label.cget("text") == "Invalid expression"
+    assert app.error_label.cget("text") == "Mismatched parenthesis"
     assert app.input.get() == "( 3 + 2"
 
 
