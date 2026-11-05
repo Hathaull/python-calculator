@@ -55,7 +55,10 @@ function Calculator() {
       if(expression[lastIndex] != " " && addOperation("^")){
           setExpression(prev => prev + "2");
       }
-    }else{
+    }else if(entry == "π" || entry == "e"){
+      processInput(entry)
+    }
+    else{
       const sci = entry + " ( "
       if (expression[lastIndex] == " "){
         setExpression(expression+sci)
@@ -202,7 +205,7 @@ function Calculator() {
   }
 
   function isNumberInput(value: string): boolean {
-    return "0123456789".includes(value)  && value.length === 1;
+    return "0123456789πe".includes(value)  && value.length === 1;
   }
   
   return (

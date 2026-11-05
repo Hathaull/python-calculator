@@ -37,7 +37,7 @@ class CalculatorGUI(ctk.CTk):
 
     def toggle_mode(self, mode):
         if mode == "Scientific":
-            self.geometry("400x615")
+            self.geometry("400x680")
         else:
             self.geometry("400x490")
         for button in self.scientific_buttons:
@@ -51,7 +51,7 @@ class CalculatorGUI(ctk.CTk):
     def add_entry(self, entry):
         self.hide_error()
         st = self.input.get()
-        if st == "0" and entry.isdigit():
+        if st == "0" and (entry.isdigit()  or entry in ("π", "e")):
             self.update_input(entry)
         else:
             if entry in ["+","x","-","÷"]:
@@ -63,7 +63,7 @@ class CalculatorGUI(ctk.CTk):
 
     def add_digit(self, entry):
         input, lastindex = self.get_input_info()
-        if entry.isdigit() and len(input) >= 2 and input[lastindex] == "0" and input[lastindex - 1] == " ":
+        if (entry.isdigit()  or entry in ("π", "e")) and len(input) >= 2 and input[lastindex] == "0" and input[lastindex - 1] == " ":
             self.update_input(entry, lastindex)
         else:
             if input[lastindex] != ")":
@@ -93,6 +93,9 @@ class CalculatorGUI(ctk.CTk):
         elif entry == "x²":
             if self.add_operation("^"):
                 self.add_digit("2")
+        elif entry == "e" or entry == "π":
+                self.add_entry(entry)
+        
         else:
             sci = entry + " ( "
             if input[lastindex] == " ":
@@ -108,7 +111,7 @@ class CalculatorGUI(ctk.CTk):
                 self.input.insert("end",op)
             elif input == "0":
                 self.update_input(op)
-        elif entry == ")" and (input[lastindex].isdigit() or input[lastindex] == ")"):
+        elif entry == ")" and (input[lastindex].isdigit() or input[lastindex] == ")" or input[lastindex] in ("π", "e")):
             op = " "+entry
             self.input.insert("end",op)
 
@@ -171,7 +174,6 @@ class CalculatorGUI(ctk.CTk):
     def setup_buttons(self):
         operations = ["+","x","-","÷"]
         scientific_funcs = ["sin", "cos", "tan", "√", "ln", "log", "x²", "xʸ"]
-
         self.scientific_buttons = []
 
 
@@ -182,35 +184,46 @@ class CalculatorGUI(ctk.CTk):
             self.button.grid_remove()
             self.scientific_buttons.append(self.button)
 
+        self.button = ctk.CTkButton(self, text="π", command=lambda: self.add_scientific("π"), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12, fg_color="#14532D", hover_color="#166534")
+        self.button.grid(row=5, column=1, padx=5, pady=5)
+        self.button.grid_remove()
+        self.scientific_buttons.append(self.button)
+
+        self.button = ctk.CTkButton(self, text="e", command=lambda: self.add_scientific("e"), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12, fg_color="#14532D", hover_color="#166534")
+        self.button.grid(row=5, column=2, padx=5, pady=5)
+        self.button.grid_remove()
+        self.scientific_buttons.append(self.button)
+
+
         # numbers
         for i in range(1,10):
             self.button = ctk.CTkButton(self, text=str(i), command=lambda i=i: self.add_entry(str(i)), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12, fg_color="#14532D", hover_color="#166534")
-            self.button.grid(row=9+(-i // 3), column=(i-1)%3, padx=5, pady=5)
+            self.button.grid(row=10+(-i // 3), column=(i-1)%3, padx=5, pady=5)
         
         # operations
         for i in range(4):
             self.button = ctk.CTkButton(self, text=operations[i], command=lambda i=i: self.add_entry(operations[i]), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12, fg_color="#15803D", hover_color="#16A34A")
-            self.button.grid(row=i+6, column=3, padx=5, pady=5)
+            self.button.grid(row=i+7, column=3, padx=5, pady=5)
 
         self.button = ctk.CTkButton(self, text="0", command=lambda: self.add_entry("0"), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12, fg_color="#14532D", hover_color="#166534")
-        self.button.grid(row=9, column=0, padx=5, pady=5)
+        self.button.grid(row=10, column=0, padx=5, pady=5)
 
         self.button = ctk.CTkButton(self, text=".", command=lambda: self.add_entry("."), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12, fg_color="#14532D", hover_color="#166534")
-        self.button.grid(row=9, column=1, padx=5, pady=5)
+        self.button.grid(row=10, column=1, padx=5, pady=5)
 
         self.button = ctk.CTkButton(self, text="=", command=lambda: self.calc(), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12, fg_color="#22C55E", hover_color="#86EFAC")
-        self.button.grid(row=9, column=2, padx=5, pady=5)
+        self.button.grid(row=10, column=2, padx=5, pady=5)
 
         self.button = ctk.CTkButton(self, text="(", command=lambda: self.add_entry("("), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12, fg_color="#15803D", hover_color="#16A34A")
-        self.button.grid(row=5, column=0, padx=5, pady=5)
+        self.button.grid(row=6, column=0, padx=5, pady=5)
                 
         self.button = ctk.CTkButton(self, text=")", command=lambda: self.add_entry(")"), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12, fg_color="#15803D", hover_color="#16A34A")
-        self.button.grid(row=5, column=1, padx=5, pady=5)
+        self.button.grid(row=6, column=1, padx=5, pady=5)
 
         self.button = ctk.CTkButton(self, text="del", command=lambda: self.del_entry(), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12, fg_color="#F97316", hover_color="#FDBA74")
-        self.button.grid(row=5, column=2, padx=5, pady=5)
+        self.button.grid(row=6, column=2, padx=5, pady=5)
         
         self.button = ctk.CTkButton(self, text="clr", command=lambda: self.clear(), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12, fg_color="#F97316", hover_color="#FDBA74")
-        self.button.grid(row=5, column=3, padx=5, pady=5)
+        self.button.grid(row=6, column=3, padx=5, pady=5)
 
 

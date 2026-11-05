@@ -20,6 +20,9 @@ function Sidebar({ scientific, onPress }: SidebarProps){
                 
                 <button className="calc-button calc-operation" onClick={() => onPress("x²")}>x²</button>
                 <button className="calc-button calc-operation" onClick={() => onPress("xʸ")}>xʸ</button>
+
+                <button className="calc-button calc-operation" onClick={() => onPress("π")}>π</button>
+                <button className="calc-button calc-operation" onClick={() => onPress("e")}>e</button>
             </div>
         </div>
     )

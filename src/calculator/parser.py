@@ -2,6 +2,7 @@
 """Parse an operation after the equals button is pressed."""
 
 from . import evaluator as ev
+import math
 
 
 operations = {
@@ -19,6 +20,11 @@ scientific_functions = {
     "tan": ev.tan,
     "ln": ev.ln,
     "log": ev.log
+}
+
+constants = {
+    "π": math.pi,
+    "e": math.e
 }
 
 highest = max(value[1] for value in operations.values())
@@ -89,6 +95,8 @@ def parse(ex: str) -> float:
 
             op_stack.append(curr_token)
             curr_op = curr_token
+        elif curr_token in constants:
+            num_stack.append(constants[curr_token])
         elif is_number(curr_token):
             num_stack.append(float(curr_token))
         else:
