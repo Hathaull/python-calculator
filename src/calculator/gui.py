@@ -75,12 +75,15 @@ class CalculatorGUI(ctk.CTk):
         op = " "+entry+" "
         if input[lastindex] == " ": 
             lastop = input[lastindex-1]
+            if (lastop == "(" and entry != "-"):
+                return False
             if (lastop == "÷" or lastop == "x" or lastop == "(" or lastop == "^") and entry == "-":
                 self.input.insert("end",entry)
             else:
                 self.update_input(op, lastindex-2)
         else:
             self.input.insert("end",op)
+        return True
 
     def add_scientific(self, entry):
         self.hide_error()
@@ -88,8 +91,8 @@ class CalculatorGUI(ctk.CTk):
         if entry == "xʸ":
             self.add_operation("^")
         elif entry == "x²":
-            self.add_operation("^")
-            self.add_digit("2")
+            if self.add_operation("^"):
+                self.add_digit("2")
         else:
             sci = entry + " ( "
             if input[lastindex] == " ":

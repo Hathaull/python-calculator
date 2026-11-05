@@ -52,8 +52,8 @@ function Calculator() {
     if (entry == "xʸ"){
       addOperation("^")
     }else if(entry == "x²"){
-      if(expression[lastIndex] != " "){
-          setExpression(expression + " ^ 2");
+      if(expression[lastIndex] != " " && addOperation("^")){
+          setExpression(prev => prev + "2");
       }
     }else{
       const sci = entry + " ( "
@@ -68,12 +68,15 @@ function Calculator() {
 
   }
 
-  function addOperation(entry: string): void {
+  function addOperation(entry: string): boolean {
    const lastIndex = expression.length - 1
    const op = " "+entry+" "
 
    if (expression[lastIndex] == " "){
     const lastop = expression[lastIndex-1]
+    if (lastop == "(" && entry != "-" ){
+      return false
+    }
     if ((lastop == "÷" || lastop == "x" || lastop == "(" || lastop == "^") && entry == "-"){
       setExpression(expression+entry)
     }
@@ -83,6 +86,7 @@ function Calculator() {
    } else{
     setExpression(expression+op)
    }
+   return true
   }
 
   function addBrackets(entry: string): void {
