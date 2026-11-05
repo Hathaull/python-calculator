@@ -30,16 +30,20 @@ Extend the calculator with scientific operations, mathematical constants, and cl
 - Preserve existing BEDMAS and parentheses functionality.
 
 **Acceptance Criteria**
-- [ ] `2 + 3 ^ 2` returns `11`.
-- [ ] `2 ^ 3 ^ 2` returns `512`.
-- [ ] `(2 + 3) ^ 2` returns `25`.
-- [ ] `2 × sqrt(16)` returns `8`.
-- [ ] `sqrt(9 + 16)` returns `5`.
-- [ ] `sin(30 + 60)` returns approximately `1`.
-- [ ] `sin(π / 2)` returns approximately `0.0274` because trigonometric inputs use degrees.
-- [ ] `ln(e)` returns approximately `1`.
-- [ ] `2 + 3 × 4` returns `14`.
-- [ ] `sqrt((3 + 2) ^ 2)` returns `5`.
+- [x] `2 + 3 ^ 2` returns `11`.
+- [x] `2 ^ 3 ^ 2` returns `512`.
+- [x] `(2 + 3) ^ 2` returns `25`.
+- [x] `2 × sqrt(16)` returns `8`.
+- [x] `sqrt(9 + 16)` returns `5`.
+- [x] `sin(30 + 60)` returns approximately `1`.
+- [x] `sin(π / 2)` returns approximately `0.0274` because trigonometric inputs use degrees.
+- [x] `ln(e)` returns approximately `1`.
+- [x] `π × e` returns approximately `8.53973422`.
+- [x] `π` is recognized and converted to `math.pi`.
+- [x] `e` is recognized and converted to `math.e`.
+- [x] Mathematical constants work inside nested expressions.
+- [x] `2 + 3 × 4` returns `14`.
+- [x] `sqrt((3 + 2) ^ 2)` returns `5`.
 
 ### FR-13: Result Formatting
 
@@ -48,36 +52,38 @@ Extend the calculator with scientific operations, mathematical constants, and cl
 - Support scientific notation for very large or small results.
 
 **Acceptance Criteria**
-- [ ] `5 + 3` displays `8` instead of `8.0`.
-- [ ] `cos(90)` displays `0` instead of a small floating-point approximation.
-- [ ] `tan(45)` displays `1` instead of `0.9999999999999999`.
-- [ ] `2 ^ 20` displays `1048576`.
-- [ ] Very large or small results use scientific notation when appropriate.
-- [ ] Formatting does not reduce the internal precision used for subsequent calculations.
+- [x] `5 + 3` displays `8` instead of `8.0`.
+- [x] `cos(90)` displays `0` instead of a small floating-point approximation.
+- [x] `tan(45)` displays `1` instead of `0.9999999999999999`.
+- [x] `2 ^ 20` displays `1048576`.
+- [x] Very large or small results use scientific notation when appropriate.
+- [x] Formatting does not reduce the internal precision used for subsequent calculations.
 
 ### FR-14: Interface and API Integration
 
-- Add scientific functions to the desktop and web calculators.
+- Add scientific functions and mathematical constants to the desktop and web calculators.
 - Support scientific expressions through the existing FastAPI endpoint.
 - Display results and errors clearly.
 
 **Acceptance Criteria**
-- [ ] Scientific function buttons are available in both interfaces.
-- [ ] Selecting `sqrt` allows the user to enter an expression such as `sqrt(25)`.
-- [ ] Submitting `2 ^ 3` through FastAPI returns a result of `8`.
-- [ ] Both interfaces correctly display scientific calculation results.
-- [ ] `sqrt(-9)` produces an appropriate error.
-- [ ] `log(0)` produces an appropriate error.
-- [ ] `tan(90)` produces an appropriate error.
-- [ ] Existing arithmetic functionality continues working in both interfaces.
+- [x] Scientific function buttons are available in both interfaces.
+- [x] `π` and `e` input buttons are available in the desktop calculator.
+- [x] `π` and `e` input buttons are available in the web calculator.
+- [x] Selecting `sqrt` allows the user to enter an expression such as `sqrt(25)`.
+- [x] Submitting `2 ^ 3` through FastAPI returns a result of `8`.
+- [x] Both interfaces correctly display scientific calculation results.
+- [x] `sqrt(-9)` produces an appropriate error.
+- [x] `log(0)` produces an appropriate error.
+- [x] `tan(90)` produces an appropriate error.
+- [x] Existing arithmetic functionality continues working in both interfaces.
 
 ## Testing
 
-- Test scientific operations, constants, and nested expressions.
-- Test precedence, associativity, and invalid mathematical inputs.
-- Test result formatting.
-- Ensure existing tests continue passing.
-- Verify desktop and web calculator functionality.
+- [x] Test scientific operations, constants, and nested expressions.
+- [x] Test precedence, associativity, and invalid mathematical inputs.
+- [x] Test result formatting.
+- [x] Ensure existing tests continue passing.
+- [x] Verify desktop and web calculator functionality.
 
 ## Release Condition
 
