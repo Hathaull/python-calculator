@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 .calc-button {
-  @apply h-14 text-xl rounded-lg font-semibold
+  @apply h-[70px] text-2xl rounded-lg font-semibold
          active:scale-95 transition
          cursor-pointer;
 }
@@ -24,7 +24,7 @@
 
 .calc-mode {
  @apply bg-green-800 hover:bg-green-700
-         text-white text-sm font-medium
+         text-white text-base font-medium
          px-1 py-2 rounded-lg
          cursor-pointer transition-colors;
 }

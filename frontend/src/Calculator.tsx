@@ -2,6 +2,7 @@ import Keypad from "./Keypad";
 import Sidebar from "./Sidebar";
 import History from "./History";
 import { Calculator as CalculatorIcon } from "lucide-react"
+import { HistoryIcon } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 
 export type Calculation = {
@@ -236,16 +237,20 @@ function Calculator() {
   }
   
   return (
-<div className={`flex flex-col gap-2 bg-[#091612] p-6 rounded-xl border-3 transition-[width] duration-300 ease-in-out border-green-400 ${toggle ? "w-[608px]" : "w-96"}`}>      
+<div className={`flex flex-col gap-2 bg-[#091612] p-6 rounded-xl border-3 transition-[width] duration-300 ease-in-out border-green-400 ${toggle ? "w-[760px]" : "w-[480px]"}`}>      
       <div className="flex items-center gap-2">
         <CalculatorIcon size={28} color="#86efac"/>
-        <h1 className="text-2xl">CALCULATOR</h1>
-
-        <button className={`calc-mode ml-auto ${!toggle ? "calc-mode-active" : ""}`} onClick={()=>setToggle(false)}>Standard</button>
-        <button className={`calc-mode ${toggle ? "calc-mode-active" : ""}`} onClick={()=>setToggle(true)}>Scientific</button>
+        <h1 className="text-3xl">CalcForge</h1>
+        <button className="ml-auto" onClick={() => {
+          setToggle(false)
+          setHistoryOpen(!historyOpen)}}>
+          <HistoryIcon size={28} />
+        </button>
+        <button className={`calc-mode ${!toggle ? "calc-mode-active" : ""}`} onClick={()=>setToggle(false)}>Standard</button>
+        <button className={`calc-mode ${toggle ? "calc-mode-active" : ""}`} onClick={()=>setToggle(!historyOpen)}>Scientific</button>
       </div>
-      <input ref={inputRef} type="text" className="bg-green-950 w-full text-3xl p-4 rounded-lg text-right" value={expression} readOnly/>
-      <p className="text-amber-400 text-base min-h-5 flex justify-center">
+      <input ref={inputRef} type="text" className="bg-green-950 w-full text-[37.5px] p-4 rounded-lg text-right" value={expression} readOnly/>
+      <p className="text-amber-400 text-xl min-h-[25px] flex justify-center">
           {error}
       </p>
       <div className="relative flex gap-2 p-2 justify-center">

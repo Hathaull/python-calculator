@@ -6,7 +6,7 @@ function Keypad({ onPress }: KeypadProps){
 
 
     return(
-        <div className="grid grid-cols-4 gap-2 w-80 shrink-0">
+        <div className="grid grid-cols-4 gap-2 w-[400px] shrink-0">
             <button className="calc-button calc-clear" onClick={() => onPress("C")}>C</button>
             <button className="calc-button calc-operation" onClick={() => onPress("(")}>(</button>
             <button className="calc-button calc-operation" onClick={() => onPress(")")}>)</button>
