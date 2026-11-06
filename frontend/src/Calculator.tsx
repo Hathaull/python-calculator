@@ -7,6 +7,9 @@ function Calculator() {
   const [expression, setExpression] = useState("0");
   const [toggle, setToggle] = useState(false)
   const [error, setError] = useState("");
+  const [history, setHistory] = useState(()=> {
+    return JSON.parse(localStorage.getItem("history") ?? "[]")
+  })
 
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -15,6 +18,11 @@ function Calculator() {
       inputRef.current.scrollLeft = inputRef.current.scrollWidth - inputRef.current.clientWidth
     }
   }, [expression])
+
+  useEffect(()=>{
+    const historyJSON = JSON.stringify(history)
+    localStorage.setItem("history", historyJSON)
+  }, [history])
 
   function processInput(entry: string): void {
         setError("")
@@ -199,8 +207,13 @@ function Calculator() {
       const errorData = await response.json();
       throw new Error(errorData.detail)
     }
-
     const data = await response.json()
+    const newHistory = {
+      "expression": exp,
+      "result": data.expression
+    }
+    
+    setHistory([...history, newHistory])
     return data.expression
   }
 
