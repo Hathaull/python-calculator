@@ -21,6 +21,7 @@ class CalculatorGUI(ctk.CTk):
         self.resizable(False, False)
         self.grid_columnconfigure((0,1,2,3), weight=1)
         self.configure(fg_color="#091612")
+        self.history_frame = ctk.CTkScrollableFrame(self, fg_color="#091612")
 
     def setupEntry(self):
         default_value = ctk.StringVar(value="0")
@@ -35,6 +36,43 @@ class CalculatorGUI(ctk.CTk):
         self.error_label.grid(row=2, column=0, columnspan=4)
         self.error_label.grid_remove()
 
+    
+    def show_history(self):
+        history = [
+            ("9 x 9", "81"),
+            ("81 + 81", "162"),
+            ("162 x 162", "26244")
+        ]
+        self.history_frame.place(relx=0, rely=0.28, relwidth=0.75, relheight=1)
+        self.history_frame.lift()
+
+        for expression, result in history:
+            card = ctk.CTkFrame(
+                self.history_frame,
+                fg_color="#14532d",
+                corner_radius=10
+            )
+
+            card.pack(fill="x", padx=4, pady=4)
+
+            expression_label = ctk.CTkLabel(
+                card,
+                text=expression,
+                font=("Arial", 13),
+                text_color="#9CA3AF",
+                anchor="w"
+            )
+            expression_label.pack(fill="x", padx=12, pady=(8, 0))
+
+            result_label = ctk.CTkLabel(
+                card,
+                text=result,
+                font=("Arial", 20),
+                anchor="w"
+            )
+            result_label.pack(fill="x", padx=12, pady=(0, 8))
+        
+    
     def toggle_mode(self, mode):
         if mode == "Scientific":
             self.geometry("400x680")
@@ -226,4 +264,14 @@ class CalculatorGUI(ctk.CTk):
         self.button = ctk.CTkButton(self, text="clr", command=lambda: self.clear(), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12, fg_color="#F97316", hover_color="#FDBA74")
         self.button.grid(row=6, column=3, padx=5, pady=5)
 
+        self.history_button = ctk.CTkButton(
+            self,
+            text="History",
+            width=30,
+            height=30,
+            command=self.show_history
+        )
+
+        self.history_button.place(relx=0.5, rely=0.96, anchor="center")
+        self.history_button.lift()
 
