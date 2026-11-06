@@ -43,7 +43,7 @@ class CalculatorGUI(ctk.CTk):
             ("81 + 81", "162"),
             ("162 x 162", "26244")
         ]
-        self.history_frame.place(relx=0, rely=0.28, relwidth=0.75, relheight=1)
+        self.history_frame.place(relx=0, rely=0.28, relwidth=0.75, relheight=0.72)
         self.history_frame.lift()
 
         for expression, result in history:
