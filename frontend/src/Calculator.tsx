@@ -250,7 +250,7 @@ function Calculator() {
         <button className={`calc-mode ${toggle ? "calc-mode-active" : ""}`} onClick={()=>setToggle(!historyOpen)}>Scientific</button>
       </div>
       <input ref={inputRef} type="text" className="bg-green-950 w-full text-[37.5px] p-4 rounded-lg text-right" value={expression} readOnly/>
-      <p className="text-amber-400 text-xl min-h-[25px] flex justify-center">
+      <p className="text-amber-400 text-xl h-7 flex justify-center">
           {error}
       </p>
       <div className="relative flex gap-2 p-2 justify-center">
