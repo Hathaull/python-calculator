@@ -4,6 +4,7 @@ import History from "./History";
 import { Calculator as CalculatorIcon } from "lucide-react"
 import { HistoryIcon } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
+import { Trash2 } from "lucide-react";
 
 export type Calculation = {
   expression: string;
@@ -19,6 +20,7 @@ function Calculator() {
     return JSON.parse(localStorage.getItem("history") ?? "[]")
   })
   const [historyOpen, setHistoryOpen] = useState(false)
+  const [prevState, setPrevState] = useState("Standard")
 
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -69,11 +71,12 @@ function Calculator() {
     if (entry == "xʸ"){
       addOperation("^")
     }else if(entry == "x²"){
-      if(expression[lastIndex] != " " && addOperation("^")){
-          setExpression(prev => prev + "2");
+      if(expression[lastIndex] != " " && addOperation("^")){  
+        setExpression(prev => prev + "2");
       }
     }else if(entry == "π" || entry == "e"){
-      processInput(entry)
+      if (expression == "0" || expression[lastIndex] == " ")
+        processInput(entry)
     }
     else{
       const sci = entry + " ( "
@@ -87,11 +90,18 @@ function Calculator() {
   }
 
   function addHistory(entry: string) : void {
-    return
+    const lastIndex = expression.length - 1
+    if (expression[lastIndex] == " "){
+      setExpression(expression+entry)
+    }
+    else{
+      setExpression(entry)
+    }
+
   }
 
   function delHistory(): void {
-    return
+    setHistory([])
   }
 
   function addOperation(entry: string): boolean {
@@ -169,6 +179,9 @@ function Calculator() {
   }
 
   async function calculate(): Promise<void> {
+    if (Number.isFinite(Number(expression))) {
+      return;
+    }
     //API call for isValid
     try{
       const valid = await isValid(expression);
@@ -242,12 +255,21 @@ function Calculator() {
         <CalculatorIcon size={28} color="#86efac"/>
         <h1 className="text-3xl">CalcForge</h1>
         <button className="ml-auto" onClick={() => {
-          setToggle(false)
+          if(!historyOpen){
+            setPrevState(toggle ? "Scientific" : "Standard");
+            setToggle(false)
+          }
+          else{
+            setToggle(prevState === "Scientific")
+          }
           setHistoryOpen(!historyOpen)}}>
           <HistoryIcon size={28} />
         </button>
-        <button className={`calc-mode ${!toggle ? "calc-mode-active" : ""}`} onClick={()=>setToggle(false)}>Standard</button>
-        <button className={`calc-mode ${toggle ? "calc-mode-active" : ""}`} onClick={()=>setToggle(!historyOpen)}>Scientific</button>
+        {historyOpen && <button onClick={delHistory}>
+          <Trash2 size={28} />
+        </button>}
+        {!historyOpen && (<><button className={`calc-mode ${!toggle ? "calc-mode-active" : ""}`} onClick={()=>setToggle(false)}>Standard</button>
+        <button className={`calc-mode ${toggle ? "calc-mode-active" : ""}`} onClick={()=>setToggle(!historyOpen)}>Scientific</button></>)}
       </div>
       <input ref={inputRef} type="text" className="bg-green-950 w-full text-[37.5px] p-4 rounded-lg text-right" value={expression} readOnly/>
       <p className="text-amber-400 text-xl h-7 flex justify-center">
@@ -259,7 +281,7 @@ function Calculator() {
         {
         historyOpen && 
         <div className="absolute top-2 left-2 w-[73%] overflow-y-auto bottom-0 bg-[#091612] history-scroll">
-          <History onPress={addHistory} onDelete={delHistory} currHistory={history}/>
+          <History onPress={addHistory} currHistory={history}/>
         </div>
         }
       </div>
