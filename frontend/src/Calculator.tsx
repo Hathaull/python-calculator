@@ -1,15 +1,23 @@
 import Keypad from "./Keypad";
 import Sidebar from "./Sidebar";
+import History from "./History";
 import { Calculator as CalculatorIcon } from "lucide-react"
 import { useState, useEffect, useRef } from "react";
+
+export type Calculation = {
+  expression: string;
+  result: string;
+};
+
 
 function Calculator() {
   const [expression, setExpression] = useState("0");
   const [toggle, setToggle] = useState(false)
   const [error, setError] = useState("");
-  const [history, setHistory] = useState(()=> {
+  const [history, setHistory] = useState<Calculation[]>(()=> {
     return JSON.parse(localStorage.getItem("history") ?? "[]")
   })
+  const [historyOpen, setHistoryOpen] = useState(false)
 
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -75,8 +83,14 @@ function Calculator() {
         setExpression(sci)
       }
     }
+  }
 
+  function addHistory(entry: string) : void {
+    return
+  }
 
+  function delHistory(): void {
+    return
   }
 
   function addOperation(entry: string): boolean {
@@ -234,9 +248,15 @@ function Calculator() {
       <p className="text-amber-400 text-base min-h-5 flex justify-center">
           {error}
       </p>
-      <div className="flex gap-2 p-2 justify-center">
-        <Sidebar onPress={processScientific} scientific={toggle}/>
+      <div className="relative flex gap-2 p-2 justify-center">
+        <Sidebar onPress={processScientific} scientific={toggle && !historyOpen}/>
         <Keypad onPress={processInput}/>
+        {
+        historyOpen && 
+        <div className="absolute top-2 left-2 w-[73%] overflow-y-auto bottom-0 bg-[#091612] history-scroll">
+          <History onPress={addHistory} onDelete={delHistory} currHistory={history}/>
+        </div>
+        }
       </div>
     </div>
   );
