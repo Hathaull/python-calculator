@@ -18,11 +18,11 @@ def initialize_database() -> None:
 
 
 #retrieve all rows 
-def get_history() -> list[tuple[int, str, str]]:
+def get_history() -> list[tuple[str, str]]:
     conn = sqlite3.connect("history.db")
     cursor = conn.cursor()
 
-    res = cursor.execute("SELECT * FROM history ORDER BY id DESC")
+    res = cursor.execute("SELECT expression, result FROM history ORDER BY id DESC")
     history = res.fetchall()
 
     conn.close()

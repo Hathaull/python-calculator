@@ -1,6 +1,6 @@
 import customtkinter as ctk
 from .parser import parse, isValid
-
+from .db import del_history, add_history, get_history
 
 class CalculatorGUI(ctk.CTk):
     """Graphical user interface for Python Calculator"""
@@ -36,13 +36,25 @@ class CalculatorGUI(ctk.CTk):
         self.error_label.grid(row=2, column=0, columnspan=4)
         self.error_label.grid_remove()
 
+
+    def toggle_history(self):
+        if self.history_frame.winfo_ismapped():
+            self.history_frame.place_forget()
+        else:
+            self.show_history()
+
+    def select_history_entry(self, entry):
+        input, lastindex = self.get_input_info()
+        if input[lastindex] == " ":
+            self.input.insert("end", entry)
+        else:
+            self.update_input(entry)
     
     def show_history(self):
-        history = [
-            ("9 x 9", "81"),
-            ("81 + 81", "162"),
-            ("162 x 162", "26244")
-        ]
+        history = get_history()
+        for widget in self.history_frame.winfo_children():
+            widget.destroy()
+                
         self.history_frame.place(relx=0, rely=0.28, relwidth=0.75, relheight=0.72)
         self.history_frame.lift()
 
@@ -52,7 +64,6 @@ class CalculatorGUI(ctk.CTk):
                 fg_color="#14532d",
                 corner_radius=10
             )
-
             card.pack(fill="x", padx=4, pady=4)
 
             expression_label = ctk.CTkLabel(
@@ -71,6 +82,16 @@ class CalculatorGUI(ctk.CTk):
                 anchor="w"
             )
             result_label.pack(fill="x", padx=12, pady=(0, 8))
+
+            callback = lambda _, res=result: self.select_history_entry(res)
+
+            expression_label.bind("<Button-1>", callback)
+            result_label.bind("<Button-1>", callback)
+
+    def delete_history(self):
+        del_history()
+        for widget in self.history_frame.winfo_children():
+            widget.destroy()
         
     
     def toggle_mode(self, mode):
@@ -196,7 +217,10 @@ class CalculatorGUI(ctk.CTk):
         if res.is_integer():
             res = int(res)
         self.update_input(f"{res:.12g}")
-
+        add_history(expression, f"{res:.12g}")
+        if self.history_frame.winfo_ismapped():
+            self.show_history()
+       
     #Helper functions 
     def hide_error(self):
         self.error_label.grid_remove()
@@ -269,9 +293,18 @@ class CalculatorGUI(ctk.CTk):
             text="History",
             width=30,
             height=30,
-            command=self.show_history
+            command=self.toggle_history
         )
 
-        self.history_button.place(relx=0.5, rely=0.96, anchor="center")
+        self.history_delete = ctk.CTkButton(
+            self,
+            text="🗑",
+            width=30,
+            height=30,
+            command=self.delete_history
+        )
+
+        self.history_button.place(relx=0.8, rely=0.96, anchor="center")
         self.history_button.lift()
 
+        self.history_delete.place(relx=0.9, rely=0.96, anchor="center")
