@@ -1,5 +1,5 @@
 import customtkinter as ctk
-from .parser import parse, isValid
+from .parser import parse, isValid, is_number
 from .db import del_history, add_history, get_history
 
 class CalculatorGUI(ctk.CTk):
@@ -110,7 +110,7 @@ class CalculatorGUI(ctk.CTk):
     def add_entry(self, entry):
         self.hide_error()
         st = self.input.get()
-        if st == "0" and (entry.isdigit()  or entry in ("π", "e")):
+        if st == "0" and (entry.isdigit() or entry in ("π", "e")):
             self.update_input(entry)
         else:
             if entry in ["+","x","-","÷"]:
@@ -153,8 +153,8 @@ class CalculatorGUI(ctk.CTk):
             if self.add_operation("^"):
                 self.add_digit("2")
         elif entry == "e" or entry == "π":
+            if input == "0" or input[lastindex] == " ":
                 self.add_entry(entry)
-        
         else:
             sci = entry + " ( "
             if input[lastindex] == " ":
@@ -200,6 +200,8 @@ class CalculatorGUI(ctk.CTk):
 
     # calculate expression (call parser)
     def calc(self):
+        if is_number(self.input.get()):
+            return
         try:
             expression = self.input.get()
             if isValid(expression):
@@ -308,3 +310,4 @@ class CalculatorGUI(ctk.CTk):
         self.history_button.lift()
 
         self.history_delete.place(relx=0.9, rely=0.96, anchor="center")
+        self.history_delete.lift()
