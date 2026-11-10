@@ -41,6 +41,8 @@ class CalculatorGUI(ctk.CTk):
         if self.history_frame.winfo_ismapped():
             self.history_frame.place_forget()
         else:
+            self.mode_toggle.set("Standard")
+            self.toggle_mode("Standard")
             self.show_history()
 
     def select_history_entry(self, entry):
@@ -292,22 +294,24 @@ class CalculatorGUI(ctk.CTk):
 
         self.history_button = ctk.CTkButton(
             self,
-            text="History",
-            width=30,
+            text="↺",
+            width=35,
             height=30,
-            command=self.toggle_history
+            command=self.toggle_history,
+            font=("Arial",12), text_color="white", corner_radius=6, fg_color="#14532D", hover_color="#166534"
         )
 
         self.history_delete = ctk.CTkButton(
             self,
             text="🗑",
-            width=30,
+            width=35,
             height=30,
-            command=self.delete_history
+            command=self.delete_history,
+            font=("Arial",12), text_color="white", corner_radius=6, fg_color="#14532D", hover_color="#166534"
         )
 
-        self.history_button.place(relx=0.8, rely=0.96, anchor="center")
+        self.history_button.place(relx=0.83, rely=1.0, anchor="s")
         self.history_button.lift()
 
-        self.history_delete.place(relx=0.9, rely=0.96, anchor="center")
+        self.history_delete.place(relx=0.93, rely=1.0, anchor="s")
         self.history_delete.lift()
