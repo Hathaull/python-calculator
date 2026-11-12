@@ -20,7 +20,7 @@ class CalculatorGUI(ctk.CTk):
 
     def setup_window(self):
         self.title("Calculator")
-        self.geometry("400x495")
+        self.geometry("400x523")
         self.resizable(False, False)
         self.grid_columnconfigure((0,1,2,3), weight=1)
         self.configure(fg_color="#091612")
@@ -37,7 +37,6 @@ class CalculatorGUI(ctk.CTk):
 
         self.error_label = ctk.CTkLabel(self, text="", font=("Arial", 14), text_color="#FBBF24", fg_color="transparent")
         self.error_label.grid(row=2, column=0, columnspan=4)
-        self.error_label.grid_remove()
 
 
     def toggle_history(self):
@@ -60,7 +59,7 @@ class CalculatorGUI(ctk.CTk):
         for widget in self.history_frame.winfo_children():
             widget.destroy()
                 
-        self.history_frame.place(relx=0, rely=0.28, relwidth=0.75, relheight=0.72)
+        self.history_frame.place(relx=0, rely=0.3, relwidth=0.75, relheight=0.7)
         self.history_frame.lift()
 
         for expression, result in history:
@@ -103,9 +102,9 @@ class CalculatorGUI(ctk.CTk):
         if mode == "Scientific":
             if self.history_frame.winfo_ismapped():
                 self.history_frame.place_forget()
-            self.geometry("400x685")
+            self.geometry("400x718")
         else:
-            self.geometry("400x495")
+            self.geometry("400x523")
         for button in self.scientific_buttons:
             if mode == "Scientific":
                 button.grid()
@@ -232,7 +231,7 @@ class CalculatorGUI(ctk.CTk):
        
     #Helper functions 
     def hide_error(self):
-        self.error_label.grid_remove()
+        self.error_label.configure(text="")
     
     def update_input(self, new_entry, del_index = 0):
         self.input.delete(del_index, "end")
