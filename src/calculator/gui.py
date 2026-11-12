@@ -1,6 +1,8 @@
 import customtkinter as ctk
 from .parser import parse, isValid, is_number
 from .db import del_history, add_history, get_history
+from PIL import Image
+from pathlib import Path
 
 class CalculatorGUI(ctk.CTk):
     """Graphical user interface for Python Calculator"""
@@ -9,6 +11,7 @@ class CalculatorGUI(ctk.CTk):
         self.setup_window()
         self.setupEntry()
         self.setup_buttons()
+        
 
     def destroy(self):
         for callback_id in self.tk.call("after", "info"):
@@ -17,7 +20,7 @@ class CalculatorGUI(ctk.CTk):
 
     def setup_window(self):
         self.title("Calculator")
-        self.geometry("400x490")
+        self.geometry("400x495")
         self.resizable(False, False)
         self.grid_columnconfigure((0,1,2,3), weight=1)
         self.configure(fg_color="#091612")
@@ -25,10 +28,10 @@ class CalculatorGUI(ctk.CTk):
 
     def setupEntry(self):
         default_value = ctk.StringVar(value="0")
-        self.input = ctk.CTkEntry(self, width=250, height=65, textvariable=default_value, justify="right", border_width=1, border_color="#374151",corner_radius=10, fg_color="#052E16", font=("Arial", 30), text_color="white")
+        self.input = ctk.CTkEntry(self, height=65, textvariable=default_value, justify="right", border_width=1, border_color="#374151",corner_radius=10, fg_color="#052E16", font=("Arial", 30), text_color="white")
         self.input.grid(row=0, column=0, columnspan=4, sticky="ew", pady=10, padx=10)
 
-        self.mode_toggle = ctk.CTkSegmentedButton(self, values=["Standard", "Scientific"], width=250, height=40, fg_color="#091612", selected_color="#15803D", unselected_color="#14532D", corner_radius=12, font=("Arial", 18), selected_hover_color="#15803D", unselected_hover_color="#14532D", command=self.toggle_mode)
+        self.mode_toggle = ctk.CTkSegmentedButton(self, values=["Standard", "Scientific"], height=40, fg_color="#091612", selected_color="#15803D", unselected_color="#14532D", corner_radius=12, font=("Arial", 18), selected_hover_color="#15803D", unselected_hover_color="#14532D", command=self.toggle_mode)
         self.mode_toggle.grid(row=1,column=0,columnspan=4,padx=10, pady=5, sticky="ew")
         self.mode_toggle.set("Standard")
 
@@ -98,9 +101,11 @@ class CalculatorGUI(ctk.CTk):
     
     def toggle_mode(self, mode):
         if mode == "Scientific":
-            self.geometry("400x680")
+            if self.history_frame.winfo_ismapped():
+                self.history_frame.place_forget()
+            self.geometry("400x685")
         else:
-            self.geometry("400x490")
+            self.geometry("400x495")
         for button in self.scientific_buttons:
             if mode == "Scientific":
                 button.grid()
@@ -238,7 +243,7 @@ class CalculatorGUI(ctk.CTk):
         return expression, len(expression) - 1
 
     def setup_buttons(self):
-        operations = ["+","x","-","÷"]
+        operations = ["÷","x","-","+",]
         scientific_funcs = ["sin", "cos", "tan", "√", "ln", "log", "x²", "xʸ"]
         self.scientific_buttons = []
 
@@ -269,7 +274,7 @@ class CalculatorGUI(ctk.CTk):
         # operations
         for i in range(4):
             self.button = ctk.CTkButton(self, text=operations[i], command=lambda i=i: self.add_entry(operations[i]), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12, fg_color="#15803D", hover_color="#16A34A")
-            self.button.grid(row=i+7, column=3, padx=5, pady=5)
+            self.button.grid(row=i+6, column=3, padx=5, pady=5)
 
         self.button = ctk.CTkButton(self, text="0", command=lambda: self.add_entry("0"), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12, fg_color="#14532D", hover_color="#166534")
         self.button.grid(row=10, column=0, padx=5, pady=5)
@@ -278,7 +283,7 @@ class CalculatorGUI(ctk.CTk):
         self.button.grid(row=10, column=1, padx=5, pady=5)
 
         self.button = ctk.CTkButton(self, text="=", command=lambda: self.calc(), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12, fg_color="#22C55E", hover_color="#86EFAC")
-        self.button.grid(row=10, column=2, padx=5, pady=5)
+        self.button.grid(row=10, column=3, padx=5, pady=5)
 
         self.button = ctk.CTkButton(self, text="(", command=lambda: self.add_entry("("), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12, fg_color="#15803D", hover_color="#16A34A")
         self.button.grid(row=6, column=0, padx=5, pady=5)
@@ -290,28 +295,42 @@ class CalculatorGUI(ctk.CTk):
         self.button.grid(row=6, column=2, padx=5, pady=5)
         
         self.button = ctk.CTkButton(self, text="clr", command=lambda: self.clear(), width=90, height=55, font=("Arial",24), text_color="white", corner_radius=12, fg_color="#F97316", hover_color="#FDBA74")
-        self.button.grid(row=6, column=3, padx=5, pady=5)
+        self.button.grid(row=10, column=2, padx=5, pady=5)
+
+        assets_path = Path(__file__).resolve().parent / "assets"
+
+        self.delete_icon = ctk.CTkImage(
+            dark_image=Image.open(assets_path / "trash.png"),
+            size=(20,20)
+        )
+
+        self.history_icon = ctk.CTkImage(
+            dark_image=Image.open(assets_path / "history.png"),
+            size=(20,20)
+        )
 
         self.history_button = ctk.CTkButton(
             self,
-            text="↺",
+            text="",
+            image = self.history_icon,
             width=35,
             height=30,
             command=self.toggle_history,
-            font=("Arial",12), text_color="white", corner_radius=6, fg_color="#14532D", hover_color="#166534"
+            corner_radius=6, fg_color="#15803D", hover_color="#166534",
         )
 
         self.history_delete = ctk.CTkButton(
             self,
-            text="🗑",
+            text="",
+            image = self.delete_icon,
             width=35,
             height=30,
             command=self.delete_history,
-            font=("Arial",12), text_color="white", corner_radius=6, fg_color="#14532D", hover_color="#166534"
+            corner_radius=6, fg_color="#15803D", hover_color="#166534",
         )
 
-        self.history_button.place(relx=0.83, rely=1.0, anchor="s")
+        self.history_button.place(relx=0.83, rely=1.0, anchor="s", y=-5)
         self.history_button.lift()
 
-        self.history_delete.place(relx=0.93, rely=1.0, anchor="s")
+        self.history_delete.place(relx=0.93, rely=1.0, anchor="s", y=-5)
         self.history_delete.lift()
