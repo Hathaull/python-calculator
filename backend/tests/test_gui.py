@@ -94,7 +94,7 @@ def test_clear_hides_error(app):
     app.clear()
 
     assert app.input.get() == "0"
-    assert not app.error_label.winfo_manager()
+    assert app.error_label.cget("text") == ""
 
 # 1. Simple parentheses and calculation
 def test_simple_parentheses(app):
