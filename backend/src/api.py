@@ -1,3 +1,4 @@
+import requests
 from fastapi import FastAPI
 from fastapi import HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -34,3 +35,19 @@ def api_parse(request: ExpressionRequest):
         raise HTTPException(status_code=400, detail="Cannot divide by zero")
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
+
+@app.get("/currency")
+def convert_currency(amount: float, from_currency: str, to_currency: str):
+    try:
+        url = f"https://api.frankfurter.dev/v2/rate/{from_currency}/{to_currency}"
+
+        response = requests.get(url, timeout=5)
+        response.raise_for_status()
+
+        data = response.json()
+        rate = data["rate"]
+
+        return {"result": amount * rate}
+
+    except requests.exceptions.RequestException:
+        raise HTTPException(status_code=502, detail="Unable to retrieve exchange rates")
