@@ -4,6 +4,7 @@ from fastapi import HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel 
 from calculator.parser import parse, isValid
+from utilities.conversion import converter
 
 # Create FastAPI application
 app = FastAPI()
@@ -51,3 +52,11 @@ def convert_currency(amount: float, from_currency: str, to_currency: str):
 
     except requests.exceptions.RequestException:
         raise HTTPException(status_code=502, detail="Unable to retrieve exchange rates")
+
+@app.get("/utilities")
+def convert_utilities(amount: float, conversion_type: str, from_units: str, to_units: str):
+    try:
+        new_amount = converter(amount, conversion_type, from_units, to_units)
+        return {"result": new_amount}
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
