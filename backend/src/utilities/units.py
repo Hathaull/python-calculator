@@ -81,11 +81,5 @@ CONVERSIONS = {
         "psi": 6894.757293168,
         "mmHg": 133.322387415,
         "Torr": 101325 / 760
-    },
-
-    "temperature": {
-    "K": {"scale": 1, "offset": 0},
-    "°C": {"scale": 1, "offset": 273.15},
-    "°F": {"scale": 5 / 9, "offset": -32 * 5 / 9 + 273.15}
     }
 }   
