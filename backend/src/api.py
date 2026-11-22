@@ -14,6 +14,7 @@ from utilities.aggregate import aggregate
 # Create FastAPI application
 app = FastAPI()
 
+# Middleware with allowed origin set to frontend react aoo
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173"],
@@ -21,9 +22,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Validate incoming header data using Pydantic
 class ExpressionRequest(BaseModel):
     expression: str
-
 
 class WeightedGradeRequest(BaseModel):
     graded_work: list[tuple[float, float]]
@@ -35,6 +36,7 @@ class GPARequest(BaseModel):
 class StatisticsRequest(BaseModel):
     numbers: list[float]
 
+# verify that an expression is valid in order to parse it
 @app.post("/verify")
 def api_isValid(request: ExpressionRequest):
     try: 
@@ -43,6 +45,7 @@ def api_isValid(request: ExpressionRequest):
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
+# calculate the result of any scientific expression 
 @app.post("/calculate")
 def api_parse(request: ExpressionRequest):
     try:
@@ -53,6 +56,7 @@ def api_parse(request: ExpressionRequest):
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
+# Use frankfurther API to convert currency rates that are up to date
 @app.get("/currency")
 def convert_currency(amount: float, from_currency: str, to_currency: str):
     try:
@@ -69,6 +73,7 @@ def convert_currency(amount: float, from_currency: str, to_currency: str):
     except requests.exceptions.RequestException:
         raise HTTPException(status_code=502, detail="Unable to retrieve exchange rates")
 
+# Single function that can convert units for multiple metrics such as speed, length and volume
 @app.get("/utilities")
 def convert_utilities(amount: float, conversion_type: str, from_units: str, to_units: str):
     try:
@@ -77,7 +82,7 @@ def convert_utilities(amount: float, conversion_type: str, from_units: str, to_u
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
-#temperature
+# Convert between temperature units (Celsius, Kelvin, Fahrenheit)
 @app.get("/temperature")
 def temperature(amount: float, from_units: str, to_units: str):
     try:
@@ -86,7 +91,7 @@ def temperature(amount: float, from_units: str, to_units: str):
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
-#grades
+# Take a list of graded work (assignments, exams, etc) with the relative weight of each, and an optional final grade goal and return the current average in percentage and the average remaining to achieve the goal
 @app.post("/grades/weighted")
 def weighted_grade(data: WeightedGradeRequest):
     try:
@@ -95,7 +100,7 @@ def weighted_grade(data: WeightedGradeRequest):
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
-#gpa
+# Take a list of GPAs with accompanying credit (for each course) and return the average GPA as a string and float
 @app.post("/grades/gpa")
 def gpa(data: GPARequest):
     try:
@@ -104,13 +109,13 @@ def gpa(data: GPARequest):
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
-#time difference 
+# Takes two dates (year, month, day) and returns the number of days between them (second date defaults to the current date)
 @app.get("/dates/difference")
 def date_difference(time1: date, time2: date | None = None):
     result = time_difference(time1, time2)
     return {"result": result.days}
 
-#days from 
+# Takes a number of days and a start date and returns a specific date (if date isn't specified it is set to current date)
 @app.get("/dates/daysfrom")
 def date_from(days: int, start_date: date | None = None):
     result = days_from(days, start_date)
@@ -120,7 +125,7 @@ def date_from(days: int, start_date: date | None = None):
         "day": result.day
 }}
 
-#aggregate
+# Takes a list of floating point numbers and returns various aggregate data on the list (statistics)
 @app.post("/aggregate")
 def aggregate_data(data: StatisticsRequest):
     try:
