@@ -5,16 +5,23 @@ import { Calculator as CalculatorIcon } from "lucide-react"
 import { HistoryIcon } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { Trash2 } from "lucide-react";
+import { useOutletContext } from "react-router";
+
 
 export type Calculation = {
   expression: string;
   result: string;
 };
 
+type CalculatorContext = {
+  toggle: boolean;
+  setToggle: React.Dispatch<React.SetStateAction<boolean>>;
+};
+
+
 
 function Calculator() {
   const [expression, setExpression] = useState("0");
-  const [toggle, setToggle] = useState(false)
   const [error, setError] = useState("");
   const [history, setHistory] = useState<Calculation[]>(()=> {
     return JSON.parse(localStorage.getItem("history") ?? "[]")
@@ -23,6 +30,7 @@ function Calculator() {
   const [prevState, setPrevState] = useState("Standard")
 
   const inputRef = useRef<HTMLInputElement>(null)
+  const { toggle, setToggle } = useOutletContext<CalculatorContext>();
 
   useEffect(()=>{
     if(inputRef.current){
@@ -250,7 +258,7 @@ function Calculator() {
   }
   
   return (
-<div className={`flex flex-col gap-2 bg-[#091612] p-6 rounded-xl border-3 transition-[width] duration-300 ease-in-out border-green-400 ${toggle ? "w-[760px]" : "w-[480px]"}`}>      
+    <>      
       <div className="flex items-center gap-2">
         <CalculatorIcon size={28} color="#86efac"/>
         <h1 className="text-3xl">CalcForge</h1>
@@ -285,7 +293,7 @@ function Calculator() {
         </div>
         }
       </div>
-    </div>
+    </>
   );
 }
 
