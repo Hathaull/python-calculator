@@ -1,4 +1,5 @@
 import requests
+import time
 from fastapi import FastAPI
 from fastapi import HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -21,6 +22,10 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+#for currency exchange rates - to improve performance 
+currency_cache = {}
+
 
 # Validate incoming header data using Pydantic
 class ExpressionRequest(BaseModel):
@@ -61,12 +66,23 @@ def api_parse(request: ExpressionRequest):
 def convert_currency(amount: float, from_currency: str, to_currency: str):
     try:
         url = f"https://api.frankfurter.dev/v2/rate/{from_currency}/{to_currency}"
+        
+        if (from_currency, to_currency) not in currency_cache:
+            response = requests.get(url, timeout=5)
+            response.raise_for_status()
 
-        response = requests.get(url, timeout=5)
-        response.raise_for_status()
+            data = response.json()
+            rate = data["rate"]
+            currency_cache[(from_currency, to_currency)] = (rate, time.time())
+        else:
+            rate, fetched_at = currency_cache[(from_currency, to_currency)]
+            if time.time() - fetched_at >= 3600: 
+                response = requests.get(url, timeout=5)
+                response.raise_for_status()
+                data = response.json()
+                rate = data["rate"]
+                currency_cache[(from_currency, to_currency)] = (rate, time.time())
 
-        data = response.json()
-        rate = data["rate"]
 
         return {"result": amount * rate}
 

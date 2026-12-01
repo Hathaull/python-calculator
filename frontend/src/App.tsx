@@ -1,4 +1,4 @@
-import CalculatorLayout from "./CalculatorLayout"
+import CalculatorLayout from "./components/CalculatorLayout"
 
 function App() {
   return (
