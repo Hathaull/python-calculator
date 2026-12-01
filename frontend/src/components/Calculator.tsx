@@ -6,6 +6,9 @@ import { HistoryIcon } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { Trash2 } from "lucide-react";
 import { useOutletContext } from "react-router";
+import { Grid2X2 } from "lucide-react";
+import { Link } from "react-router";
+
 
 export type Calculation = {
   expression: string;
@@ -272,6 +275,9 @@ function Calculator() {
         >
           <HistoryIcon size={28} />
         </button>
+        <Link to="/utilities" onClick={() => setToggle(false)}>
+          <Grid2X2 size={28}/>
+        </Link>
         {historyOpen && (
           <button onClick={delHistory}>
             <Trash2 size={28} />

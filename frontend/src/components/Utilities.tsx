@@ -43,7 +43,7 @@ function Utilities() {
             </div>
             <div className="grid grid-cols-3 gap-2 p-4">
                      {grid_items.map(([name, Icon]) => (
-                          <Link key={name} to={'/utilities/${name.toLowerCase()}'}    
+                          <Link key={name} to={`/utilities/${name.toLowerCase()}`}    
                                 className="flex flex-col items-center justify-center gap-2 p-3"
                             >
                              <Icon size={28}/>

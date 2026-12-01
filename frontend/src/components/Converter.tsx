@@ -1,12 +1,12 @@
 import { units } from "../data/units";
 import { ArrowLeft } from "lucide-react";
 import { useParams } from "react-router";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router";
 
 
 function Converter() {
-    const { conversion = "length" } = useParams();();
+    const { conversion = "length" } = useParams();
     const [fromValue, setFromValue] = useState<string>("0");
     const [selectedUnitFrom, setSelectedUnitFrom] = useState<string>(units[conversion][0][0])
    
@@ -26,11 +26,15 @@ function Converter() {
         await convertAPI(newValue)
     }
 
+    useEffect(() => {
+    convertAPI(fromValue);
+    }, [selectedUnitFrom, selectedUnitTo]);
+
     async function handleDelete(){
         let newValue: string;
 
         if(fromValue.length == 1){
-           newValue = ""
+           newValue = "0"
         }
         else{
             newValue = fromValue.slice(0,-1)

@@ -44,16 +44,16 @@ function Dates() {
             }    
         }
         else{
-            const response = await fetch(`http://localhost:8000/dates/from?days=${numDays}&start_date=${formattedStart}`);
+            const response = await fetch(`http://localhost:8000/dates/daysfrom?days=${numDays}&start_date=${formattedStart}`);
            
          if(response.ok){
+                setShowResult(true)
                 const data = await response.json();
                 let year = data.result.year
                 let month = data.result.month
                 let day = data.result.day
                 let tmpArr = [day,month,year]
                 setNewDate(tmpArr.join("/"))
-                setShowResult(true)
             }
 
         }
