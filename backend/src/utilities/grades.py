@@ -30,12 +30,11 @@ def calculate_weighted_average(graded_work: list[tuple[float, float]], final_gra
         else:
             raise ValueError("Information entered incorrectly")
 
-    weighted_grade = (grade_points / current_weighted) * 100
+    weighted_grade = round((grade_points / current_weighted) * 100, 2)
     weighted_remaining = 100 - current_weighted
 
     if final_grade_goal is not None and weighted_remaining > 0:
-        remaining_grade_needed = ((final_grade_goal - grade_points) * 100 / weighted_remaining
-    )
+        remaining_grade_needed =  round(((final_grade_goal - grade_points) * 100 / weighted_remaining),2)
 
     return weighted_grade, remaining_grade_needed
 
@@ -56,4 +55,4 @@ def calculate_gpa(records: list[tuple[str, float]]) -> tuple[str, float]:
 
     for letter, minimum in LETTER_GRADES.items():
         if cumulative_gpa >= minimum:
-            return (letter, cumulative_gpa)
+            return (letter, round(cumulative_gpa,2))

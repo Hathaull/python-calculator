@@ -16,4 +16,6 @@ def convert_temperature(amount, input_unit, output_unit):
     if kelvin < 0:
         raise ValueError("Temperature below absolute zero")
 
-    return (kelvin - output_offset) / output_scale
+    result = (kelvin - output_offset) / output_scale
+
+    return round(result,6)

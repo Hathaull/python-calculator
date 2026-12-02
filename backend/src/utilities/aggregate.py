@@ -58,13 +58,13 @@ def aggregate(numbers : list[float]) -> dict:
     if not numbers:
         raise ValueError("Numbers cannot be empty")
     return {
-        "count": calculate_count(numbers),
-        "sum": calculate_sum(numbers),
-        "mean": calculate_mean(numbers),
-        "median": calculate_median(numbers),
-        "min": calculate_min(numbers),
-        "max": calculate_max(numbers),
-        "variance": calculate_variance(numbers),
-        "standard_deviation": calculate_standarddev(numbers)
+            "count": calculate_count(numbers),
+            "sum": round(calculate_sum(numbers), 6),
+            "mean": round(calculate_mean(numbers), 6),
+            "median": round(calculate_median(numbers), 6),
+            "min": round(calculate_min(numbers), 6),
+            "max": round(calculate_max(numbers), 6),
+            "variance": round(calculate_variance(numbers), 6),
+            "standard_deviation": round(calculate_standarddev(numbers), 6)
     }
 

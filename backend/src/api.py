@@ -83,8 +83,8 @@ def convert_currency(amount: float, from_currency: str, to_currency: str):
                 rate = data["rate"]
                 currency_cache[(from_currency, to_currency)] = (rate, time.time())
 
-
-        return {"result": amount * rate}
+        result = amount * rate
+        return {"result": round(result,2)}
 
     except requests.exceptions.RequestException:
         raise HTTPException(status_code=502, detail="Unable to retrieve exchange rates")

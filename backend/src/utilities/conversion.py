@@ -6,7 +6,9 @@ def converter(amount : float, conversion_type : str, from_units: str, to_units: 
 
     from_unit = CONVERSIONS[conversion_type][from_units]
     to_unit = CONVERSIONS[conversion_type][to_units]
+    result = amount * (from_unit / to_unit)
+    formatted = format(result, ".12g")
 
-    return amount * (from_unit / to_unit)
+    return float(formatted)
 
 
