@@ -50,3 +50,10 @@
 .history-scroll::-webkit-scrollbar-thumb:hover {
   background: #22c55e;
 }
+
+.utility-card {
+    @apply bg-[#172c22] border border-[#294b37]
+    rounded-2xl cursor-pointer
+    hover:bg-[#234432] hover:border-green-400
+    transition-colors duration-150 min-h-[100px];
+}

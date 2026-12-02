@@ -259,7 +259,7 @@ function Calculator() {
   return (
     <>
       <div className="flex items-center gap-2">
-        <CalculatorIcon size={28} color="#86efac" />
+        <CalculatorIcon size={28} className="text-[#83eda6]" />
         <h1 className="text-3xl">CalcForge</h1>
         <button
           className="ml-auto"
@@ -273,14 +273,14 @@ function Calculator() {
             setHistoryOpen(!historyOpen);
           }}
         >
-          <HistoryIcon size={28} />
+          <HistoryIcon size={28} className="text-[#83eda6]"/>
         </button>
         <Link to="/utilities" onClick={() => setToggle(false)}>
-          <Grid2X2 size={28}/>
+          <Grid2X2 size={28} className="text-[#83eda6]"/>
         </Link>
         {historyOpen && (
           <button onClick={delHistory}>
-            <Trash2 size={28} />
+            <Trash2 size={28} className="text-red-400"/>
           </button>
         )}
         {!historyOpen && (
