@@ -37,7 +37,7 @@ function Utilities() {
                 <Link to="/">
                       <ArrowLeft size={28}/>
                 </Link>
-                <h1 className="text-2xl">
+                <h1 className="text-2xl font-bold">
                       Utilities
                 </h1>
             </div>

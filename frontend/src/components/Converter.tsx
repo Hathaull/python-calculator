@@ -4,7 +4,6 @@ import { useParams } from "react-router";
 import { useState, useEffect } from "react";
 import { Link } from "react-router";
 
-
 function Converter() {
     const { conversion = "length" } = useParams();
     const [fromValue, setFromValue] = useState<string>("0");
@@ -48,7 +47,7 @@ function Converter() {
         await convertAPI("0")
     }
 
-    async function convertAPI(newValue: string){
+     async function convertAPI(newValue: string){
         let response: Response
         if (conversion == "temperature"){
              response = await fetch(`http://localhost:8000/temperature?amount=${newValue}&from_units=${selectedUnitFrom}&to_units=${selectedUnitTo}`)
@@ -67,76 +66,76 @@ function Converter() {
        
 
     }
-       
+      
 
     return (
         <>
-            <div className="flex items-center gap-2 ">
+            <div className="flex items-center gap-2 mb-2">
                 <Link to="/utilities">
                       <ArrowLeft size={28}/>
                 </Link>
-                <h1 className="text-2x1">
+                <h1 className="text-2xl capitalize">
                       {conversion} Converter
                 </h1>
             </div>
-            <div className="flex flex-col gap-2">
-                <select  value={selectedUnitFrom} onChange={e => setSelectedUnitFrom(e.target.value)}>
+            <div className="flex flex-col">
+                <select className="utility-select" value={selectedUnitFrom} onChange={e => setSelectedUnitFrom(e.target.value)}>
                    {units[conversion].map(([unit, name]) => (
                         <option key={unit} value={unit}>{name}</option>
                     ))}
                 </select>
-                <input value={fromValue} readOnly />
+                <input className="utility-input" value={fromValue} readOnly />
            </div>
-           <div className="flex flex-col gap-2">
-                <select value={selectedUnitTo} onChange={e => setSelectedUnitTo(e.target.value)}>
+           <div className="flex flex-col relative">
+                <select className="utility-select" value={selectedUnitTo} onChange={e => setSelectedUnitTo(e.target.value)}>
                    {units[conversion].map(([unit, name]) => (
                         <option key={unit} value={unit}>{name}</option>
                     ))}
                 </select>
-                <input value={toValue} readOnly/>
+                <input className="utility-input" value={toValue} readOnly/>
            </div>
-           <div className="grid grid-cols-4 gap-2">
-                <button className="somecolor p-3 rounded-lg hover:hover_color cursor-pointer text-lg" onClick={() => handleInput("7")}>
+           <div className="grid grid-cols-4 gap-2 p-2">
+                <button className="calc-button calc-number" onClick={() => handleInput("7")}>
                        7
                 </button>
-                <button className="somecolor p-3 rounded-lg hover:hover_color cursor-pointer text-lg" onClick={() => handleInput("8")}>
+                <button className="calc-button calc-number" onClick={() => handleInput("8")}>
                        8
                 </button>
-                <button className="somecolor p-3 rounded-lg hover:hover_color cursor-pointer text-lg" onClick={() => handleInput("9")}>
+                <button className="calc-button calc-number" onClick={() => handleInput("9")}>
                        9
                 </button>
-                <button className="somecolor p-3 rounded-lg hover:hover_color cursor-pointer text-lg" onClick={() => clear()}>
+                <button className="calc-button calc-clear" onClick={() => clear()}>
                        AC
                 </button>
-                <button className="somecolor p-3 rounded-lg hover:hover_color cursor-pointer text-lg" onClick={() => handleInput("4")}>
+                <button className="calc-button calc-number" onClick={() => handleInput("4")}>
                        4
                 </button>
-                <button className="somecolor p-3 rounded-lg hover:hover_color cursor-pointer text-lg" onClick={() => handleInput("5")}>
+                <button className="calc-button calc-number" onClick={() => handleInput("5")}>
                        5
                 </button>
-                <button className="somecolor p-3 rounded-lg hover:hover_color cursor-pointer text-lg" onClick={() => handleInput("6")}>
+                <button className="calc-button calc-number" onClick={() => handleInput("6")}>
                        6
                 </button>
-                <button className="somecolor p-3 rounded-lg hover:hover_color cursor-pointer text-lg" onClick={() => handleDelete()}>
+                <button className="calc-button calc-clear" onClick={() => handleDelete()}>
                        x
                 </button>
-                <button className="somecolor p-3 rounded-lg hover:hover_color cursor-pointer text-lg" onClick={() => handleInput("1")}>
+                <button className="calc-button calc-number" onClick={() => handleInput("1")}>
                        1
                 </button>
-                <button className="somecolor p-3 rounded-lg hover:hover_color cursor-pointer text-lg" onClick={() => handleInput("2")}>
+                <button className="calc-button calc-number" onClick={() => handleInput("2")}>
                        2
                 </button>
-                <button className="somecolor p-3 rounded-lg hover:hover_color cursor-pointer text-lg" onClick={() => handleInput("3")}>
+                <button className="calc-button calc-number" onClick={() => handleInput("3")}>
                        3
                 </button>
                  <div />
-                <button className="somecolor p-3 rounded-lg hover:hover_color cursor-pointer text-lg" onClick={() => handleInput("00")}>
+                <button className="calc-button calc-number" onClick={() => handleInput("00")}>
                        00
                 </button>
-                <button className="somecolor p-3 rounded-lg hover:hover_color cursor-pointer text-lg" onClick={() => handleInput("0")}>
+                <button className="calc-button calc-number" onClick={() => handleInput("0")}>
                        0
                 </button>
-                <button className="somecolor p-3 rounded-lg hover:hover_color cursor-pointer text-lg" onClick={() => handleInput(".")}>
+                <button className="calc-button calc-number" onClick={() => handleInput(".")}>
                        .
                 </button>
                 <div />

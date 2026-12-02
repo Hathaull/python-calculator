@@ -36,8 +36,8 @@ export const units : Record<string, Unit[]> = {
     ],
 
    temperature: [
-        ["°C", "Celsius"],
-        ["°F", "Fahrenheit"],
+        ["C", "Celsius"],
+        ["F", "Fahrenheit"],
         ["K", "Kelvin"]
     ],
 

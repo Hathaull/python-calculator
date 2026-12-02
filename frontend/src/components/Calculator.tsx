@@ -260,7 +260,7 @@ function Calculator() {
     <>
       <div className="flex items-center gap-2">
         <CalculatorIcon size={28} className="text-[#83eda6]" />
-        <h1 className="text-3xl">CalcForge</h1>
+        <h1 className="text-3xl font-bold">CalcForge</h1>
         <button
           className="ml-auto"
           onClick={() => {
@@ -303,7 +303,7 @@ function Calculator() {
       <input
         ref={inputRef}
         type="text"
-        className="bg-green-950 w-full text-[37.5px] p-4 rounded-lg text-right"
+        className="bg-green-950 w-full text-[37.5px] p-4 rounded-lg text-right tabular-nums font-semibold"
         value={expression}
         readOnly
       />

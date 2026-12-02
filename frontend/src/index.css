@@ -15,7 +15,8 @@
 }
 
 .calc-clear {
-  @apply bg-orange-500 hover:bg-orange-300;
+  @apply bg-[#9a4d16] hover:bg-[#b56124];
+
 }
 
 .calc-equals {
@@ -56,4 +57,16 @@
     rounded-2xl cursor-pointer
     hover:bg-[#234432] hover:border-green-400
     transition-colors duration-150 min-h-[100px];
+}
+
+.utility-select {
+    @apply bg-[#172c22] text-[#83eda6]
+    border-0 rounded-t-xl
+    text-lg font-medium p-2
+    cursor-pointer focus:outline-none appearance-none;
+}
+
+.utility-input {
+    @apply bg-[#172c22] text-[#ffffff]
+    text-2xl p-2 rounded-b-xl tabular-nums cursor-default font-semibold focus:outline-none;
 }

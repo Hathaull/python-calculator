@@ -102,7 +102,7 @@ def convert_utilities(amount: float, conversion_type: str, from_units: str, to_u
 @app.get("/temperature")
 def temperature(amount: float, from_units: str, to_units: str):
     try:
-        new_temperature = round(convert_temperature(amount, from_units, to_units), 12)
+        new_temperature = convert_temperature(amount, from_units, to_units)
         return {"result": new_temperature}
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
