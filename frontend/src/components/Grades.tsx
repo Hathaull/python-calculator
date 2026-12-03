@@ -142,33 +142,35 @@ final_grade_goal: remainingGradeGoal === "" ? null : Number(remainingGradeGoal) 
    
         return (
             <>
-                 <div className="flex items-center gap-2 w-full">
+                 <div className="flex items-center gap-2 w-full mb-2">
                     <Link to="/utilities">
                           <ArrowLeft size={28}/>
                     </Link>
-                    <h1 className="text-2xl">
+                    <h1 className="text-2xl font-bold">
                           Grades
                     </h1>
-                    <button className="ml-auto" onClick={() => switchMode()}>
+                    <button className="bg-[#172c22] text-[#83eda6] rounded-lg
+           px-3 py-2 font-medium cursor-pointer
+           hover:bg-[#234432] transition-colors ml-auto" onClick={() => switchMode()}>
                         {toggle ? "Course" : "GPA"}
                     </button>
                 </div>
                 <div className="flex flex-row gap-2 w-full">
                     {!toggle &&
                     <>
-                     <div className="flex flex-col gap-2">
-                         <label htmlFor="gradeInput">Grade (%) </label>
-                        <input value={gradeInput} id="gradeInput" readOnly onFocus={() => setActiveInput("grade")}/>
+                     <div className="flex flex-col gap-2 min-w-0">
+                         <label className="text-lg font-medium text-[#83eda6] text-center" htmlFor="gradeInput">Grade (%) </label>
+                        <input className="utility-input rounded-t-xl" value={gradeInput} id="gradeInput" readOnly onFocus={() => setActiveInput("grade")}/>
                      </div>
-                     <div className="flex flex-col gap-2">
-                         <label htmlFor="weightInput">Weight</label>
-                        <input value={weightInput} id="weightInput" readOnly onFocus={() => setActiveInput("weight")}/>
+                     <div className="flex flex-col gap-2 min-w-0">
+                         <label className="text-lg font-medium text-[#83eda6] text-center" htmlFor="weightInput">Weight</label>
+                        <input className="utility-input rounded-t-xl" value={weightInput} id="weightInput" readOnly onFocus={() => setActiveInput("weight")}/>
                      </div>
                       </>}
                     {toggle && <>
-                     <div className="flex flex-col gap-2">
-                         <label htmlFor="letterGrade">Letter grade</label>
-                        <select id="letterGrade" value={letterGradeInput} onChange={e => setLetterGradeInput(e.target.value)}>
+                     <div className="flex flex-col gap-2 flex-1">
+                         <label className="text-lg font-medium text-[#83eda6] text-center" htmlFor="letterGrade">Letter grade</label>
+                        <select className="utility-select rounded-b-xl text-2xl!" id="letterGrade" value={letterGradeInput} onChange={e => setLetterGradeInput(e.target.value)}>
                              {letterGrades.map(grade => (
                                     <option key={grade} value={grade}>
                                         {grade}
@@ -176,93 +178,94 @@ final_grade_goal: remainingGradeGoal === "" ? null : Number(remainingGradeGoal) 
                               ))}
                         </select>
                      </div>
-                     <div className="flex flex-col gap-2">
-                         <label htmlFor="creditInput">Credits</label>
-                        <input value={creditInput} id="creditInput" readOnly onFocus={() => setActiveInput("credits")}/>
+                     <div className="flex flex-col gap-2 flex-1 min-w-0">
+                         <label className="text-lg font-medium text-[#83eda6] text-center" htmlFor="creditInput">Credits</label>
+                        <input className="utility-input rounded-t-xl" value={creditInput} id="creditInput" readOnly onFocus={() => setActiveInput("credits")}/>
                      </div>
                     </>}
-                     <button className="p-2" onClick={addEntry}>
-                          <Plus size={24} />
+                     <button className="bg-[#15803d] hover:bg-[#16a34a] rounded-lg
+           p-3 cursor-pointer transition-colors self-end" onClick={addEntry}>
+                          <Plus size={24}/>
                      </button>
                 </div>
-                <div className="flex flex-row gap-2 overflow-x-auto w-full">
+                <div className="flex flex-row gap-2 overflow-x-auto w-full utility-scrollbar">
                    {!toggle && currentGrades.map( ([grade, weight], index) => (
-                        <div key={index} className="flex flex-col gap-1 shrink-0">
+                        <div key={index} className="flex flex-col gap-1 shrink-0 bg-[#172c22] rounded-lg p-3 min-w-[115px]">
                             <div className="flex items-center justify-between">
-                                <p>Grade: {grade}</p>
-                                <button onClick={() => removeEntry(index)}>×</button>
+                                <p className="text-[#83eda6] font-medium">Grade: {grade}</p>
+                                <button className=" text-red-400 hover:text-red-300 cursor-pointer" onClick={() => removeEntry(index)}>×</button>
                             </div>
-                            <p>Weight: {weight}</p>
+                            <p className="text-white font-semibold">Weight: {weight}</p>
                         </div>
    
                     ))}
                     {toggle && currentGPA.map( ([grade, credits], index) => (
-                        <div key={index} className="flex flex-col gap-1 shrink-0">
+                        <div key={index} className="flex flex-col gap-1 shrink-0 bg-[#172c22] rounded-lg p-3 min-w-[110px]">
                             <div className="flex items-center justify-between">
-                                <p>Grade: {grade}</p>
-                                <button onClick={() => removeEntry(index)}>×</button>
+                                <p className="text-[#83eda6] font-semibold">Grade: {grade}</p>
+                                <button className=" text-red-400 hover:text-red-300 cursor-pointer" onClick={() => removeEntry(index)}>×</button>
                             </div>
-                            <p>Credits: {credits}</p>
+                            <p className="text-white font-medium">Credits: {credits}</p>
                         </div>
    
                     ))}
                 </div>
-                {calculated && (<div className="flex flex-row gap-2">
-                    {toggle && <> <div className="flex flex-col gap-2 flex-1">
-                        <div className="flex justify-between items-center">
-                           <p>Courses</p>
-                           <p>{totalCourses}</p>
+                {calculated && (<div className="flex flex-row gap-2 bg-[#172c22] rounded-xl p-3">
+                    {toggle && <> <div className="flex flex-col gap-2 flex-1 items-center">
+                        <div className="flex">
+                           <p className="text-[#83eda6] font-medium">Courses:</p>
+                           <p className="font-semibold tabular-nums px-2">{totalCourses}</p>
                         </div>
-                        <div className="flex justify-between items-center">
-                           <p>Credits</p>
-                           <p>{totalCredits}</p>
+                        <div className="flex">
+                           <p  className="text-[#83eda6] font-medium">Credits:</p>
+                           <p className="font-semibold tabular-nums px-2">{totalCredits}</p>
                         </div>
                     </div>
                    
-                    <div className="flex flex-col gap-2 flex-1">
-                        <div className="flex justify-between items-center">
-                           <p>GPA</p>
-                           <p>{cgpa} / 4.33</p>
+                    <div className="flex flex-col gap-2 flex-1 items-center justify-center">
+                        <div className="flex">
+                           <p className="text-[#83eda6] font-medium">GPA:</p>
+                           <p className="font-semibold tabular-nums px-2">{cgpa} / 4.33</p>
                         </div>
                     </div> </>}
-                     {!toggle && <> <div className="flex flex-col gap-2 flex-1">
+                     {!toggle && <> <div className="flex flex-col gap-2 flex-1 items-center">
                         <div className="flex justify-between items-center">
-                           <p>Course goal (%)</p>
-                           <input value={remainingGradeGoal} readOnly onFocus={() => setActiveInput("goal")}/>
+                           <p className="text-[#83eda6] font-medium mr-2">Goal (%:)</p>
+                           <input className="bg-[#091612] rounded-lg w-15 p-2 text-center font-semibold tabular-nums"value={remainingGradeGoal} readOnly onFocus={() => setActiveInput("goal")}/>
                         </div>
-                        <div className="flex justify-between items-center">
-                           <p>Required Grade</p>
-                           <p>{remainingNeeded}</p>
+                        <div className="flex">
+                           <p  className="text-[#83eda6] font-medium">Required Grade:</p>
+                           <p className="font-semibold tabular-nums px-2">{remainingNeeded}</p>
                         </div>
                     </div>
                    
-                     <div className="flex flex-col gap-2 flex-1">
-                        <div className="flex justify-between items-center">
-                           <p>Average grade</p>
-                           <p>{averageGrade}%</p>
+                     <div className="flex flex-col gap-2 flex-1 items-center justify-center">
+                        <div className="flex">
+                           <p  className="text-[#83eda6] font-medium">Average grade:</p>
+                           <p className="font-semibold tabular-nums px-2">{averageGrade}%</p>
                         </div>
                     </div> </>}
    
                 </div>)}
-            <div className="grid grid-cols-3 gap-2">
-                    <button onClick={() => handleInput("7")}>7</button>
-                    <button onClick={() => handleInput("8")}>8</button>
-                    <button onClick={() => handleInput("9")}>9</button>
+            <div className="grid grid-cols-3 gap-2 p-2">
+                    <button className="calc-button calc-number" onClick={() => handleInput("7")}>7</button>
+                    <button className="calc-button calc-number" onClick={() => handleInput("8")}>8</button>
+                    <button className="calc-button calc-number" onClick={() => handleInput("9")}>9</button>
                    
-                    <button onClick={() => handleInput("4")}>4</button>
-                    <button onClick={() => handleInput("5")}>5</button>
-                    <button onClick={() => handleInput("6")}>6</button>
+                    <button className="calc-button calc-number" onClick={() => handleInput("4")}>4</button>
+                    <button className="calc-button calc-number" onClick={() => handleInput("5")}>5</button>
+                    <button className="calc-button calc-number" onClick={() => handleInput("6")}>6</button>
                    
-                    <button onClick={() => handleInput("1")}>1</button>
-                    <button onClick={() => handleInput("2")}>2</button>
-                    <button onClick={() => handleInput("3")}>3</button>
+                    <button className="calc-button calc-number" onClick={() => handleInput("1")}>1</button>
+                    <button className="calc-button calc-number" onClick={() => handleInput("2")}>2</button>
+                    <button className="calc-button calc-number" onClick={() => handleInput("3")}>3</button>
                    
-                    {!toggle && <button onClick={() => handleInput(".")}>.</button>}
-                    {toggle && <button onClick={() => clear()}>C</button>}
-                    <button onClick={() => handleInput("0")}>0</button>
-                    <button onClick={() => handleDelete()}>⌫</button>
+                    {!toggle && <button className="calc-button calc-number" onClick={() => handleInput(".")}>.</button>}
+                    {toggle && <button className="calc-button calc-clear" onClick={() => clear()}>C</button>}
+                    <button className="calc-button calc-number" onClick={() => handleInput("0")}>0</button>
+                    <button className="calc-button calc-clear" onClick={() => handleDelete()}>⌫</button>
             </div>
-            <button onClick={() => calculate()}>Calculate</button>
+            <button className="calc-button calc-operation h-14!" onClick={() => calculate()}>Calculate</button>
            
         </>
     )

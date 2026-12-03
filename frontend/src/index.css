@@ -70,3 +70,8 @@
     @apply bg-[#172c22] text-[#ffffff]
     text-2xl p-2 rounded-b-xl tabular-nums cursor-default font-semibold focus:outline-none;
 }
+
+.utility-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #294b37 transparent;
+}

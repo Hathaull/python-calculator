@@ -61,55 +61,55 @@ function Stats() {
 
     return (
         <>
-             <div className="flex items-center gap-2 ">
+             <div className="flex items-center gap-2 mb-2">
                 <Link to="/utilities">
                       <ArrowLeft size={28}/>
                 </Link>
-                <h1 className="text-2xl">
+                <h1 className="text-2xl font-bold">
                       Statistics
                 </h1>
             </div>
             <div className="flex flex-col gap-2">
-                <label htmlFor="numList">Enter comma-seperated numbers</label>
-                <input value={dataset} id="numList" readOnly  placeholder="1, 2, 3"/>
+                <label htmlFor="numList"  className="text-lg font-medium text-[#83eda6]">Enter comma-seperated numbers</label>
+                <input className="bg-[#172c22] text-[#ffffff] text-2xl p-2 rounded-xl tabular-nums cursor-default font-semibold focus:outline-none h-16" value={dataset} id="numList" readOnly  placeholder="1, 2, 3"/>
             </div>
            
-            {showResult && <div>
-                <h2>Results</h2>
+            {showResult && <div className="p-3 bg-[#172c22] rounded-xl">
+                <h2 className="text-lg font-semibold text-center mb-2">Results</h2>
                 <div className="grid grid-cols-2 gap-3">
                       {stats.map( ([name, stat]) => (
                             <div key={name} className="flex justify-between">
-                                <p>{name}</p>
-                                <p>{stat}</p>
+                                <p className="text-[#83eda6] font-medium">{name}</p>
+                                <p className="font-semibold tabular-nums">{stat}</p>
                             </div>
                        ))}
                
                 </div>
            </div>}
-            <div className="grid grid-cols-4 gap-2">
-                <button onClick={() => handleInput("7")}>7</button>
-                <button onClick={() => handleInput("8")}>8</button>
-                <button onClick={() => handleInput("9")}>9</button>
-                <button onClick={() => clear()}>C</button>
+            <div className="grid grid-cols-4 gap-2 p-2">
+                <button className="calc-button calc-number" onClick={() => handleInput("7")}>7</button>
+                <button className="calc-button calc-number"onClick={() => handleInput("8")}>8</button>
+                <button className="calc-button calc-number" onClick={() => handleInput("9")}>9</button>
+                <button className="calc-button calc-clear" onClick={() => clear()}>C</button>
 
-                <button onClick={() => handleInput("4")}>4</button>
-                <button onClick={() => handleInput("5")}>5</button>
-                <button onClick={() => handleInput("6")}>6</button>
-                <button onClick={() => handleDelete()}>⌫</button>
+                <button className="calc-button calc-number" onClick={() => handleInput("4")}>4</button>
+                <button className="calc-button calc-number" onClick={() => handleInput("5")}>5</button>
+                <button className="calc-button calc-number" onClick={() => handleInput("6")}>6</button>
+                <button className="calc-button calc-clear"onClick={() => handleDelete()}>⌫</button>
 
                
-                <button onClick={() => handleInput("1")}>1</button>
-                <button onClick={() => handleInput("2")}>2</button>
-                <button onClick={() => handleInput("3")}>3</button>
-                <button onClick={() => handleInput("-")}>-</button>
+                <button className="calc-button calc-number" onClick={() => handleInput("1")}>1</button>
+                <button className="calc-button calc-number" onClick={() => handleInput("2")}>2</button>
+                <button className="calc-button calc-number" onClick={() => handleInput("3")}>3</button>
+                <button className="calc-button calc-operation" onClick={() => handleInput("-")}>-</button>
                
-                <button onClick={() => handleInput(".")}>.</button>
-                <button onClick={() => handleInput("0")}>0</button>
-                <button onClick={() => handleInput("00")}>00</button>
-                <button onClick={() => handleInput(",")}>,</button>
+                <button className="calc-button calc-number" onClick={() => handleInput(".")}>.</button>
+                <button className="calc-button calc-number" onClick={() => handleInput("0")}>0</button>
+                <button className="calc-button calc-number" onClick={() => handleInput("00")}>00</button>
+                <button className="calc-button calc-operation" onClick={() => handleInput(",")}>,</button>
                  
             </div>
-            <button onClick={() => calculate()}>Calculate</button>      
+            <button className="calc-button calc-operation h-14!" onClick={() => calculate()}>Calculate</button>      
       </>
     )
 

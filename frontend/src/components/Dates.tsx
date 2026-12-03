@@ -73,14 +73,16 @@ function Dates() {
 
     return (
         <>
-             <div className="flex items-center gap-2 ">
+             <div className="flex items-center gap-2 mb-2">
                 <Link to="/utilities">
                       <ArrowLeft size={28}/>
                 </Link>
-                <h1 className="text-2xl">
+                <h1 className="text-2xl font-bold">
                       Dates
                 </h1>
-                <button onClick={() => {
+                <button className="bg-[#172c22] text-[#83eda6] rounded-lg
+           px-3 py-2 font-medium cursor-pointer
+           hover:bg-[#234432] transition-colors ml-auto" onClick={() => {
                     setToggle(prev => !prev)
                     setShowResult(false)
                     setActiveInput("start")
@@ -89,47 +91,51 @@ function Dates() {
                 </button>
             </div>
             <div className="flex flex-col gap-2">
-                <label htmlFor="startDate">Start date (DD/MM/YYYY)</label>
-                <input value={startDate} id="startDate" onFocus={() => setActiveInput("start")} readOnly  placeholder="DD/MM/YYYY"
+                <label htmlFor="startDate" className="text-lg font-medium text-[#83eda6]">Start date (DD/MM/YYYY)</label>
+                <input className="bg-[#172c22] text-[#ffffff] text-xl p-2 rounded-xl tabular-nums cursor-default font-semibold focus:outline-none h-14" value={startDate} id="startDate" onFocus={() => setActiveInput("start")} readOnly  placeholder="DD/MM/YYYY"
             />
             </div>
                 {!toggle && (<div className="flex flex-col gap-2">
-                <label htmlFor="endDate">End date (DD/MM/YYYY)</label>
-                <input value={endDate} id="endDate" onFocus={() => setActiveInput("end")} readOnly  placeholder="DD/MM/YYYY"/> </div>)}
-                {toggle && (<div className="flex flex-col gap-2"> <label htmlFor="daysFrom">Days from start date</label>
-               <input value={numDays} id="daysFrom" onFocus={() => setActiveInput("days")} readOnly placeholder="1"/> </div>)}
-            <div className="flex flex-col gap-2">
-                {!toggle && showResult &&
-                <>
-                 <p>Difference</p>
-                 <p>{days}</p>
-                </>}
-                {toggle && showResult &&
-                <>
-                <p>new date</p>
-                <p>{newDate}</p>
-                </>
-                }
-            </div>
-            <div className="grid grid-cols-3 gap-2">
-                <button onClick={() => handleInput("7")}>7</button>
-                <button onClick={() => handleInput("8")}>8</button>
-                <button onClick={() => handleInput("9")}>9</button>
+                <label htmlFor="endDate" className="text-lg font-medium text-[#83eda6]">End date (DD/MM/YYYY)</label>
+                <input className="bg-[#172c22] text-[#ffffff] text-xl p-2 rounded-xl tabular-nums cursor-default font-semibold focus:outline-none h-14" value={endDate} id="endDate" onFocus={() => setActiveInput("end")} readOnly  placeholder="DD/MM/YYYY"/> </div>)}
+                {toggle && (<div className="flex flex-col gap-2"> <label className="text-lg font-medium text-[#83eda6]" htmlFor="daysFrom">Days from start date</label>
+               <input className="bg-[#172c22] text-[#ffffff] text-xl p-2 rounded-xl tabular-nums cursor-default font-semibold focus:outline-none h-14" value={numDays} id="daysFrom" onFocus={() => setActiveInput("days")} readOnly placeholder="1"/> </div>)}
+           {showResult && (
+                <div className="flex flex-col gap-2 p-3 bg-[#172c22] rounded-xl">
+                    {!toggle &&
+                        <>
+                            <p className="text-lg font-semibold text-center mb-2">Difference</p>
+                            <p className="text-xl text-[#83eda6] font-medium text-center">{days}</p>
+                        </>
+                    }
+
+                    {toggle &&
+                        <>
+                            <p className="text-lg font-semibold text-center mb-2">New Date</p>
+                            <p className="text-xl text-[#83eda6] font-medium text-center">{newDate}</p>
+                        </>
+                    }
+                </div>
+            )}
+            <div className="grid grid-cols-3 gap-2 p-2">
+                <button className="calc-button calc-number" onClick={() => handleInput("7")}>7</button>
+                <button className="calc-button calc-number" onClick={() => handleInput("8")}>8</button>
+                <button className="calc-button calc-number" onClick={() => handleInput("9")}>9</button>
                
-                <button onClick={() => handleInput("4")}>4</button>
-                <button onClick={() => handleInput("5")}>5</button>
-                <button onClick={() => handleInput("6")}>6</button>
+                <button className="calc-button calc-number" onClick={() => handleInput("4")}>4</button>
+                <button className="calc-button calc-number" onClick={() => handleInput("5")}>5</button>
+                <button className="calc-button calc-number" onClick={() => handleInput("6")}>6</button>
                
-                <button onClick={() => handleInput("1")}>1</button>
-                <button onClick={() => handleInput("2")}>2</button>
-                <button onClick={() => handleInput("3")}>3</button>
+                <button className="calc-button calc-number" onClick={() => handleInput("1")}>1</button>
+                <button className="calc-button calc-number" onClick={() => handleInput("2")}>2</button>
+                <button className="calc-button calc-number" onClick={() => handleInput("3")}>3</button>
                
-                <button onClick={() => handleInput("/")}>/</button>
-                <button onClick={() => handleInput("0")}>0</button>
-                <button onClick={() => handleDelete()}>⌫</button>
+                <button className="calc-button calc-number" onClick={() => handleInput("/")}>/</button>
+                <button className="calc-button calc-number" onClick={() => handleInput("0")}>0</button>
+                <button className="calc-button calc-clear" onClick={() => handleDelete()}>⌫</button>
                  
             </div>
-            <button onClick={() => calculate()}>Calculate</button>
+            <button className="calc-button calc-operation h-14!" onClick={() => calculate()}>Calculate</button>
         </>
     )
 

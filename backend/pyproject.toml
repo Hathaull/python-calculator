@@ -8,7 +8,8 @@ version = "0.6.0"
 description = "A calculator application with desktop and web interfaces"
 requires-python = ">=3.12"
 dependencies = [
-    "customtkinter"
+    "customtkinter",
+    "pillow"
 ]
 
 [project.scripts]

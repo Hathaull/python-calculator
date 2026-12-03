@@ -74,7 +74,7 @@ function Converter() {
                 <Link to="/utilities">
                       <ArrowLeft size={28}/>
                 </Link>
-                <h1 className="text-2xl capitalize">
+                <h1 className="text-2xl capitalize font-bold">
                       {conversion} Converter
                 </h1>
             </div>
@@ -128,7 +128,12 @@ function Converter() {
                 <button className="calc-button calc-number" onClick={() => handleInput("3")}>
                        3
                 </button>
-                 <div />
+               {conversion === "temperature" ? (
+              <button className="calc-button calc-operation"
+                     onClick={() => handleInput("-")}>
+                     -
+              </button>
+              ) : <div />}
                 <button className="calc-button calc-number" onClick={() => handleInput("00")}>
                        00
                 </button>
