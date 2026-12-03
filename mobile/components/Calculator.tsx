@@ -1,7 +1,6 @@
 import Keypad from "./Keypad";
 import Sidebar from "./Sidebar";
 import History from "./History";
-
 import { View, Text, Pressable, ScrollView } from "react-native";
 
 import {
@@ -15,6 +14,8 @@ import { useState, useEffect, useRef } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import styles, { colors } from "../styles/calculatorStyles";
+
+import type { ComponentRef } from "react";
 
 
 export type Calculation = {
@@ -38,7 +39,7 @@ function Calculator() {
 
     const [toggle, setToggle] = useState(false);
 
-    const inputRef = useRef<ScrollView>(null);
+    const inputRef = useRef<ComponentRef<typeof ScrollView>>(null);
 
 
     // ==================== HISTORY STORAGE ====================
