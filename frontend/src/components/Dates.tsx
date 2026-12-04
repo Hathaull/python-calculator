@@ -1,6 +1,7 @@
 import { ArrowLeft } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
+import { API_URL } from "../config";
 
 function Dates() {
     const [toggle, setToggle] = useState<boolean>(false)
@@ -35,7 +36,7 @@ function Dates() {
             tempArr2.reverse()
             let formattedEnd = tempArr2.join("-")
 
-            const response = await fetch(`http://localhost:8000/dates/difference?time1=${formattedStart}&time2=${formattedEnd}`);  
+            const response = await fetch(`${API_URL}/dates/difference?time1=${formattedStart}&time2=${formattedEnd}`);  
 
             if(response.ok){
                 const data = await response.json();
@@ -44,7 +45,7 @@ function Dates() {
             }    
         }
         else{
-            const response = await fetch(`http://localhost:8000/dates/daysfrom?days=${numDays}&start_date=${formattedStart}`);
+            const response = await fetch(`${API_URL}/dates/daysfrom?days=${numDays}&start_date=${formattedStart}`);
            
          if(response.ok){
                 setShowResult(true)

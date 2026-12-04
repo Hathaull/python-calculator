@@ -6,6 +6,14 @@ type HistoryProps = {
 };
 
 function History({ onPress, currHistory }: HistoryProps) {
+  if (currHistory.length === 0) {
+    return (
+      <p className="text-center text-[#83eda6] text-lg py-4">
+        No calculation history yet.
+      </p>
+    );
+  }
+
   return (
     <ul className="list-none flex flex-col gap-2">
       {currHistory.map((calculation, index) => (

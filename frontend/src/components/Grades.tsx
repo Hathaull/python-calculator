@@ -2,6 +2,7 @@ import { ArrowLeft } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
 import { Plus } from "lucide-react";
+import { API_URL } from "../config";
 
 function Grades() {
     type Unit = [string, string];
@@ -75,7 +76,7 @@ function Grades() {
 
         async function calculate(){
             if (!toggle){
-                  const response = await fetch("http://localhost:8000/grades/weighted", {
+                  const response = await fetch(`${API_URL}/grades/weighted`, {
                   method: "POST",
                   headers: {
                         "Content-Type": "application/json"
@@ -94,7 +95,7 @@ final_grade_goal: remainingGradeGoal === "" ? null : Number(remainingGradeGoal) 
 
             }
             else{
-                  const response = await fetch("http://localhost:8000/grades/gpa", {
+                  const response = await fetch(`${API_URL}/grades/gpa`, {
                   method: "POST",
                   headers: {
                         "Content-Type": "application/json"

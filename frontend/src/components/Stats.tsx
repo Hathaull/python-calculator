@@ -2,6 +2,7 @@
 import { ArrowLeft } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
+import { API_URL } from "../config";
 
 function Stats() {
     const [dataset, setDataset] = useState<string>("")
@@ -31,7 +32,7 @@ function Stats() {
     async function calculate(){
         const numbers = dataset.split(",").map(Number)
        
-        const response = await fetch("http://localhost:8000/aggregate", {
+        const response = await fetch(`${API_URL}/aggregate`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"

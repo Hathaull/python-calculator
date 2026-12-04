@@ -8,6 +8,7 @@ import { Trash2 } from "lucide-react";
 import { useOutletContext } from "react-router";
 import { Grid2X2 } from "lucide-react";
 import { Link } from "react-router";
+import { API_URL } from "../config";
 
 
 export type Calculation = {
@@ -208,7 +209,7 @@ function Calculator() {
   }
 
   async function isValid(exp: string): Promise<boolean> {
-    const response = await fetch("http://127.0.0.1:8000/verify", {
+    const response = await fetch(`${API_URL}/verify`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -228,7 +229,7 @@ function Calculator() {
   }
 
   async function parse(exp: string): Promise<string> {
-    const response = await fetch("http://127.0.0.1:8000/calculate", {
+    const response = await fetch(`${API_URL}/calculate`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

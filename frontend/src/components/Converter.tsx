@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { useParams } from "react-router";
 import { useState, useEffect } from "react";
 import { Link } from "react-router";
+import { API_URL } from "../config";
 
 function Converter() {
     const { conversion = "length" } = useParams();
@@ -50,14 +51,13 @@ function Converter() {
      async function convertAPI(newValue: string){
         let response: Response
         if (conversion == "temperature"){
-             response = await fetch(`http://localhost:8000/temperature?amount=${newValue}&from_units=${selectedUnitFrom}&to_units=${selectedUnitTo}`)
+             response = await fetch(`${API_URL}/temperature?amount=${newValue}&from_units=${selectedUnitFrom}&to_units=${selectedUnitTo}`)
         }
         else if (conversion == "currency"){
-             response = await fetch(`http://localhost:8000/currency?amount=${newValue}&from_currency=${selectedUnitFrom}&to_currency=${selectedUnitTo}`)
+             response = await fetch(`${API_URL}/currency?amount=${newValue}&from_currency=${selectedUnitFrom}&to_currency=${selectedUnitTo}`)
         }
         else{
-             response = await fetch(`http://localhost:8000/utilities?amount=${newValue}&conversion_type=${conversion}&from_units=${selectedUnitFrom}&to_units=${selectedUnitTo}   `
-        )
+             response = await fetch(`${API_URL}/utilities?amount=${newValue}&conversion_type=${conversion}&from_units=${selectedUnitFrom}&to_units=${selectedUnitTo}`)
 
         }
        
