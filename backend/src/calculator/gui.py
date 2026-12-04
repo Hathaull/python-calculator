@@ -19,7 +19,9 @@ class CalculatorGUI(ctk.CTk):
         super().destroy()
 
     def setup_window(self):
-        self.title("Calculator")
+        self.title("CalcForge")
+        assets_path = Path(__file__).resolve().parent / "assets"
+        self.iconbitmap(str(assets_path / "calcforge.ico"))
         self.geometry("400x523")
         self.resizable(False, False)
         self.grid_columnconfigure((0,1,2,3), weight=1)

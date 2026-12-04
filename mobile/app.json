@@ -22,7 +22,6 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "package": "com.calcforge.app",
     "extra": {
       "eas": {
         "projectId": "43a45964-5906-4c49-9548-e5861d8b1aad"
