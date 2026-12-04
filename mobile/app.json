@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "mobile",
-    "slug": "mobile",
+    "name": "CalcForge",
+    "slug": "calcforge",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -20,6 +20,12 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "package": "com.calcforge.app",
+    "extra": {
+      "eas": {
+        "projectId": "43a45964-5906-4c49-9548-e5861d8b1aad"
+      }
     }
   }
 }
