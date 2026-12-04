@@ -88,3 +88,7 @@ Extend the calculator with scientific operations, mathematical constants, and cl
 ## Release Condition
 
 All functional requirements (FR-11 through FR-14) must pass verification, existing and new Python tests must pass, and both desktop and web calculators must operate correctly before v0.5 is considered complete.
+
+**Status:** Completed
+
+**Release tag:** `v0.5.0`

@@ -58,3 +58,7 @@ The requirements are verified through manual testing.
 ## Release Condition
 
 All functional requirements (FR-01 through FR-04) must pass manual verification before v0.1 is considered complete.
+
+**Status:** Completed
+
+**Release tag:** `v0.1.0`

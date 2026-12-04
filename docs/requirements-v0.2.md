@@ -110,3 +110,7 @@ python -m pytest -v -s 2> "$env:TEMP\calculator_test_warnings.log"
 ## Release Condition
 
 All testing requirements (TR-01 through TR-05) must pass automated verification before v0.2 is considered complete.
+
+**Status:** Completed
+
+**Release tag:** `v0.2.0`

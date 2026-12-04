@@ -55,3 +55,7 @@ From the project root, with the required dependencies installed:
 ## Release Condition
 
 All functional requirements (FR-08 through FR-10) must pass verification, existing Python tests must continue passing, and the web calculator must operate correctly before v0.4 is considered complete.
+
+**Status:** Completed
+
+**Release tag:** `v0.4.0`

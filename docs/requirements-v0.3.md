@@ -62,3 +62,7 @@ python -m pytest -v -s 2> "$env:TEMP\calculator_test_warnings.log"
 ## Release Condition
 
 All functional requirements (FR-05 through FR-07) must pass automated verification, and all existing tests must continue passing before v0.3 is considered complete.
+
+**Status:** Completed
+
+**Release tag:** `v0.3.0`
